@@ -71,6 +71,24 @@ test('an unconfigured publication uses a concise visible fallback without fake l
   assert.throws(() => renderSite('{{UNKNOWN_MARKER}}', data), /Unknown template marker/);
 });
 
+test('project websites use the configured destination in the directory, spotlight and map', () => {
+  const data = fixture();
+  data.connections = mapFixture();
+  const project = data.projects[0];
+  Object.assign(project, { map: 'site', demo: 'projects/one/', preview: 'projects/one/assets/screen.png' });
+  const output = () => renderSite('{{PROJECT_SPOTLIGHT}}{{PROJECTS}}{{CONNECTIONS}}', data);
+  assert.equal((output().match(/href="projects\/one\/"/g) || []).length, 3);
+  project.demo = null;
+  assert.doesNotMatch(output(), /Visit website|class="project-spotlight"/);
+  assert.match(output(), /class="project-page-link" href="projects\/one\/"/);
+  project.demo = 'https://example.org/demo';
+  assert.doesNotMatch(renderSite('{{PROJECTS}}', data), /example\.org|github\.com/);
+  for (const invalid of ['//example.com', 'projects/../', 'javascript:open()']) {
+    project.demo = invalid;
+    assert.throws(output);
+  }
+});
+
 test('the homepage template includes edits from both CV data files', async () => {
   const template = await readFile(new URL('../site.template.html', import.meta.url), 'utf8');
   const data = fixture();
@@ -195,15 +213,17 @@ test('compatibility lists verified handoffs while keeping private repository URL
   const data = fixture();
   data.connections = mapFixture();
   data.connections[0].lane = 'Capture';
-  Object.assign(data.connections[1], { lane: 'Experience', visibility: 'private', repo: null, repoState: 'initialized' });
+  data.connections[1].lane = 'Experience';
   data.connections[0].relations = [{ to: 'app', status: 'connected', title: 'Evidence & review', description: 'Imports a reviewed file.', contract: { artifact: 'JSON <file>', transfer: 'Select a file.', result: 'A review draft.', boundary: 'Approval required.' } }];
   const html = renderSite('{{CONNECTIONS}}', data);
   assert.match(html, /class="compatibility-table"/);
   assert.match(html, /Evidence &amp; review/);
   assert.match(html, /JSON &lt;file&gt;/);
   assert.match(html, /JSON \\u003cfile>/);
-  assert.match(html, /Private · README only/);
-  assert.doesNotMatch(html, /https:\/\/example\.com\/app/);
+  Object.assign(data.connections[1], { visibility: 'private', repo: null, repoState: 'initialized' });
+  const publicMap = renderSite('{{CONNECTIONS}}', data);
+  assert.doesNotMatch(publicMap, /Private · README only|map-detail-app|Evidence &amp; review|A review draft|Potential embed/);
+  assert.doesNotMatch(publicMap, /https:\/\/example\.com\/app/);
   data.connections[1].repo = 'https://example.com/app';
   assert.throws(() => validateData(data), /must be omitted for non-public source/);
   data.connections[1].repo = null;
@@ -234,6 +254,12 @@ test('build produces a deployment artifact with assets and legacy routes, exclud
     const published = await readFile(path.join(root, 'dist', 'index.html'), 'utf8');
     assert.ok(published.includes('id="test-tea-logo"'));
     assert.ok(published.includes('data-map-panel="site"'));
+    assert.match(published, /class="project-page-link" href="projects\/one\/"/);
+    const projectPage = await readFile(path.join(root, 'dist/projects/one/index.html'), 'utf8');
+    assert.match(projectPage, /<h1>A project<\/h1>/);
+    assert.match(projectPage, /href="https:\/\/github\.com\/example\/one">Source on GitHub/);
+    assert.match(projectPage, /href="\.\.\/\.\.\/#work"/);
+    assert.match(await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8'), /https:\/\/example\.com\/projects\/one\//);
     assert.equal(await readFile(path.join(root, 'dist', 'assets', 'styles.css'), 'utf8'), 'body{}');
     assert.equal(await readFile(path.join(root, 'dist', 'about.html'), 'utf8'), '<title>About</title>');
     const files = await readdir(path.join(root, 'dist'));

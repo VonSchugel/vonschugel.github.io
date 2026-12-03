@@ -1,48 +1,54 @@
 {
-  "summary": "Student, independent researcher, and builder",
-  "now": "I study philosophy and political economy, write about public discourse, and build tools for research and practical workflows.",
+  "summary": "Electrical engineering student and independent researcher",
+  "now": "My independent work spans philosophy of science, political economy, and software for research.",
   "experience": [
     {
-      "period": "2023-Ongoing",
+      "period": "2023–present",
       "title": "Epistemology & philosophy of science",
-      "description": "Tracing pragmatic approaches to methodoligcal pluralism and Fallibilism."
+      "description": "Exploring pragmatic approaches to methodological pluralism and fallibilism."
     },
     {
-      "period": "2026-Ongoing",
+      "period": "2026–present",
       "title": "Political economy & social coordination",
-      "description": "Retracing complex social phenomena framings and fat tailed assymetric effects/trubulence."
+      "description": "Studying complex social phenomena, turbulence, and the asymmetric effects of fat-tailed risks."
     },
     {
-      "period": "Mars 2024-ongoing",
+      "period": "Mar 2024–present",
       "title": "THESUS · Supervised browsing",
       "description": "Published a browser workspace with human review, manual takeover, and session replay.",
-      "link": { "label": "View THESUS", "url": "https://github.com/VonSchugel/thesus" }
+      "link": {
+        "label": "THESUS on GitHub",
+        "url": "https://github.com/VonSchugel/thesus"
+      }
     },
     {
-      "period": "Nov 2026-Ongoing",
+      "period": "Nov 2026–present",
       "title": "Data OSINT & ASTIG · Research tools",
       "description": "Developed a terminal interface for research and a review workflow for versioned datasets. Built ASTIG separately to trace claims back to supplied evidence."
     },
     {
-      "period": "Sep 2026-Ongoing",
+      "period": "Sep 2026–present",
       "title": "7erfa w Bricole · Marketplace prototype",
       "description": "Studied the feasibility of a home services marketplace in Morocco. Built and tested booking, quotes, and operations workflows with fictional transactions."
     },
     {
-      "period": "Oct 2026-Ongoing",
+      "period": "Oct 2026–present",
       "title": "Metalogic",
-      "description": "Developing Metelogical narrative tracing of silent causlity"
+      "description": "Developing a metalogical account of what I call “silent causality.”"
     },
     {
-      "period": "Oct 2025-Ongoing",
+      "period": "Oct 2025–present",
       "title": "Swarm Studio · Agent workflows",
-      "description": "Integrated local models and tested evidence exports into Support Studio for human review and the DIY Phone Gateway for planning."
+      "description": "Explored local language models for coordinating research tasks and reviewing sources."
     },
     {
       "period": "Oct 2026",
-      "title": "AEGIS",
-      "description": "Hardware Reverse engineering instance of IOS.",
-      "link": { "label": "View AEGIS-iPad", "url": "https://github.com/VonSchugel/AEGIS-iPad" }
+      "title": "AEGIS-iPad",
+      "description": "Investigated iPad hardware and iOS compatibility using read-only device discovery and simulations.",
+      "link": {
+        "label": "AEGIS-iPad on GitHub",
+        "url": "https://github.com/VonSchugel/AEGIS-iPad"
+      }
     },
     {
       "period": "Oct 2026",
@@ -50,28 +56,30 @@
       "description": "Compared architectures for real-time voice and Darija support. Documented provider tradeoffs, cost assumptions, and what a pilot would need to test."
     },
     {
-      "period": "Jan 2025-Onoging",
-      "title": "AnthropologySocial theory & historical change",
-      "description": "Anthropoligical investigation of civlizationnal cycles, Schopenhaurian *economic* prescriptive critic"
+      "period": "Jan 2025–present",
+      "title": "Anthropology, social theory & historical change",
+      "description": "Exploring cycles of civilization and a Schopenhauerian critique of economic prescriptions."
     },
     {
-      "period": "Jan 2026-Ongoing",
+      "period": "Jan 2026–present",
       "title": "Deceptive Discourse · Marqicci Take",
       "description": "Newsletter",
-      "link": { "label": "Enjoy the Read", "url": "https://marqicci.substack.com" }
+      "link": {
+        "label": "Enjoy the Read",
+        "url": "https://marqicci.substack.com"
+      }
     },
     {
       "period": "Nov 2024",
       "title": "AI chatbot experiment",
-      "description": " Vercel’s AI Chatbot Infra"
+      "description": "Explored the architecture of Vercel’s AI chatbot starter."
     }
-
   ],
   "toolGroups": [
     {
       "title": "Web development",
       "context": "Personal sites, interactive views, and a booking prototype.",
-      "tools": ["HTML", "CSS", "JavaScript", "SVG", "Node.js", "Fastify","Angular","Rust","TypeScript","Django","React"]
+      "tools": ["HTML", "CSS", "JavaScript", "SVG", "Node.js", "Fastify", "Angular", "Rust", "TypeScript", "Django", "React"]
     },
     {
       "title": "Python web services",
@@ -84,14 +92,14 @@
       "tools": ["SQLite FTS5", "PGlite", "Textual", "DBOS", "JSONL"]
     },
     {
-      "title": "Agents & local inference",
+      "title": "Agents & language models",
       "context": "Agent coordination, local model summaries, and evidence ranking.",
-      "tools": ["Agno", "Ollama", "Qwen3", "llama.cpp", "GGUF","GPT","Claude","Kimi","DeepSeek","Inkling"]
+      "tools": ["Agno", "Ollama", "Qwen3", "llama.cpp", "GGUF", "GPT", "Claude", "Kimi", "DeepSeek", "Inkling"]
     },
     {
       "title": "Browser automation & testing",
       "context": "Browser handoffs, integration checks, and regression tests.",
-      "tools": ["Playwright", "Chromium", "pytest", "unittest", "Node.js test runner","BrowserUse","Selenium", "Puppeteer","FastAPI"]
+      "tools": ["Playwright", "Chromium", "pytest", "unittest", "Node.js test runner", "Browser Use", "Selenium", "Puppeteer"]
     },
     {
       "title": "Publishing & development environments",

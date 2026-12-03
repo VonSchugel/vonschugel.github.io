@@ -8,7 +8,7 @@ function syncThemeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
   themeButton.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
   themeButton.querySelector('svg').innerHTML = dark ? sun : moon;
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
 }
 syncThemeButton();
 themeButton.addEventListener('click', () => {
@@ -39,16 +39,29 @@ filterGroup.addEventListener('click', event => {
 initTeapot(document.querySelector('#tea-logo'));
 
 const navLinks = [...document.querySelectorAll('.main-nav a')];
-const sectionObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of navLinks) {
-      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+const navSections = navLinks.map(link => document.querySelector(link.hash));
+const header = document.querySelector('.site-header');
+let pendingFrame = false;
+function syncNavigation() {
+  const readingLine = header.offsetHeight + 48;
+  const current = navSections.find(section => {
+    const bounds = section.getBoundingClientRect();
+    return bounds.top <= readingLine && bounds.bottom > readingLine;
+  });
+  for (const link of navLinks) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
-}, { rootMargin: '-10% 0px -55% 0px' });
-document.querySelectorAll('#connections, #work, #writing, #cv').forEach(section => sectionObserver.observe(section));
+  pendingFrame = false;
+}
+function scheduleNavigationUpdate() {
+  if (pendingFrame) return;
+  pendingFrame = true;
+  requestAnimationFrame(syncNavigation);
+}
+syncNavigation();
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
 
 function initProjectMap() {
   const map = document.querySelector('[data-connection-map]');
@@ -88,7 +101,11 @@ function initProjectMap() {
   }
 
   function fromHash() {
-    if (hasNetwork && (location.hash === '#project-network' || location.hash === '#connections')) {
+    if (location.hash === '#connections') {
+      showView(defaultView);
+      return true;
+    }
+    if (hasNetwork && location.hash === '#project-network') {
       showView('network');
       return true;
     }
@@ -99,14 +116,16 @@ function initProjectMap() {
     const link = selectors.find(candidate => candidate.hash === location.hash);
     if (link) {
       showView('tree');
-      select(link.dataset.mapSelect);
+      const selected = select(link.dataset.mapSelect);
+      selected.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     return Boolean(link);
   }
 
   map.dataset.enhanced = 'true';
+  const defaultView = hasNetwork && !window.matchMedia('(max-width: 560px)').matches ? 'network' : 'tree';
   select(selectors[0].dataset.mapSelect);
-  if (!fromHash()) showView(hasNetwork ? 'network' : 'tree');
+  if (!fromHash()) showView(defaultView);
   window.addEventListener('hashchange', fromHash);
 
   map.addEventListener('click', event => {

@@ -1,39 +1,54 @@
 [
   {
-    "id": "personal-web",
-    "title": "A place on the web",
-    "description": "The portfolio, publishing workflow, and project map you’re exploring now.",
-    "year": "2024 — now",
+    "id": "thesus",
+    "title": "THESUS",
+    "description": "Share a Chromium session with an agent, take over a task, and replay the decisions you made.",
+    "year": "2024–present",
     "tags": [
       "Web",
-      "JavaScript"
+      "Python",
+      "Chromium"
     ],
-    "github": "https://github.com/VonSchugel/vonschugel.github.io",
-    "demo": null,
-    "visual": "tea",
+    "github": "https://github.com/VonSchugel/thesus",
+    "demo": "projects/thesus/",
+    "visual": "browser",
     "featured": true,
-    "map": "portfolio"
+    "map": "thesus",
+    "preview": "projects/thesus/assets/handoff-poster.png"
   },
   {
-    "id": "marketplace",
-    "title": "7erfa w Bricole",
-    "description": "A local prototype for booking neighbourhood services in Morocco.",
+    "id": "pappap-2",
+    "title": "Pappap 2.0",
+    "description": "An Android daybook for turning notes into repeatable workflows. An on-device language model drafts the next steps for review.",
     "year": "2026",
     "tags": [
-      "Web",
-      "Prototype",
-      "Fastify"
+      "Android",
+      "Kotlin",
+      "llama.cpp"
     ],
-    "github": null,
-    "demo": null,
-    "visual": "pilot",
-    "featured": true,
-    "map": "marketplace"
+    "github": "https://github.com/VonSchugel/pappap2.0",
+    "notes": [
+      {"title": "Build a routine", "description": "Arrange instructions into a workflow, save it as a template, and run it on demand or on a schedule."},
+      {"title": "Draft on the phone", "description": "Start with your own notes. The local language model can draft the remaining steps so you can review and edit them before saving."},
+      {"title": "Return to a day", "description": "Open a date to revisit its journal and workflow answers, or export the day’s work as Markdown."}
+    ]
+  },
+  {
+    "id": "marqicci-take",
+    "title": "Marqicci Take",
+    "description": "My Substack publication on language and public discourse, including the essay “Deceptive Discourse.”",
+    "year": "2026–present",
+    "tags": ["Writing", "Substack"],
+    "demo": "https://marqicci.substack.com"
   },
   {
     "id": "data-osint",
     "title": "Data OSINT",
-    "description": "Review AI session archives locally and curate evaluation datasets.",
+    "description": "Search local AI session archives, review examples, and export a versioned evaluation dataset.",
+    "notes": [
+      {"title": "Research question", "description": "Which examples from a past AI session are useful for testing how another model responds?"},
+      {"title": "Project format", "description": "A local research tool for reviewing and organizing examples."}
+    ],
     "year": "2026",
     "tags": [
       "Data",
@@ -47,19 +62,38 @@
     "map": "data-osint"
   },
   {
-    "id": "thesus",
-    "title": "THESUS",
-    "description": "A browser workspace built around human review, takeover, and replay.",
+    "id": "marketplace",
+    "title": "7erfa w Bricole",
+    "description": "A local prototype for booking home services in Morocco. Follow a fictional job from the first request to the final quote.",
+    "notes": [
+      {"title": "The idea", "description": "Explore how someone looking for help at home could describe a job and compare a service provider’s quote."},
+      {"title": "The prototype", "description": "The project uses fictional requests to illustrate the booking experience."}
+    ],
     "year": "2026",
     "tags": [
       "Web",
-      "Prototype",
-      "Python"
+      "Fastify",
+      "PGlite"
     ],
-    "github": "https://github.com/VonSchugel/thesus",
+    "github": null,
     "demo": null,
-    "visual": "browser",
+    "visual": "pilot",
     "featured": true,
-    "map": "thesus"
+    "map": "marketplace"
+  },
+  {
+    "id": "personal-web",
+    "title": "Marqicci portfolio",
+    "description": "A static home for my projects, essays, and CV, with an interactive map of how the projects connect.",
+    "year": "2024–present",
+    "tags": [
+      "Web",
+      "JavaScript"
+    ],
+    "github": "https://github.com/VonSchugel/vonschugel.github.io",
+    "demo": null,
+    "visual": "tea",
+    "featured": true,
+    "map": "portfolio"
   }
 ]

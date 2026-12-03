@@ -1,9 +1,9 @@
 [
   {
     "period": "Ongoing",
-    "title": "prospective Erudite",
+    "title": "Independent study",
     "organization": "Independent",
-    "description": "Learning by building. Anything Goes"
+    "description": "Learning through reading, writing, and building projects."
   },
   {
     "period": "2026",
@@ -13,8 +13,8 @@
   },
   {
     "period": "2024",
-    "title": "IT Twiddling ",
+    "title": "Web experiments",
     "organization": "Independent projects",
-    "description": "Independent web experiments."
+    "description": "Built and tested small web projects."
   }
 ]

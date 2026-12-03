@@ -103,8 +103,20 @@ export function validateData(data) {
     ids.add(project.id);
     if (typeof project.year !== 'string' && typeof project.year !== 'number') throw new Error(`${label}.year must be a string or number.`);
     if (!Array.isArray(project.tags) || project.tags.some(tag => typeof tag !== 'string')) throw new Error(`${label}.tags must be an array of strings.`);
+    if (project.notes != null) {
+      if (!Array.isArray(project.notes)) throw new Error(`${label}.notes must be an array.`);
+      for (const note of project.notes) {
+        string(note?.title, `${label}.notes.title`);
+        string(note?.description, `${label}.notes.description`);
+      }
+    }
     link(project.github, `${label}.github`, { optional: true });
-    link(project.demo, `${label}.demo`, { optional: true });
+    if (!/^projects\/[a-z0-9-]+\/$/.test(project.demo ?? '')) {
+      link(project.demo, `${label}.demo`, { optional: true });
+    }
+    if (project.preview != null && !/^projects\/[a-z0-9-]+\/assets\/[a-z0-9-]+\.png$/.test(project.preview)) {
+      throw new Error(`${label}.preview must name a bundled project preview image.`);
+    }
     if (project.visual != null && !['chat', 'tea', 'pilot', 'data', 'browser'].includes(project.visual)) throw new Error(`${label}.visual is not a recognised card illustration.`);
     if (project.map != null && !/^[a-z0-9][a-z0-9-]*$/.test(project.map)) throw new Error(`${label}.map must be a project ID.`);
   });
@@ -157,28 +169,31 @@ export function validateData(data) {
 }
 
 const arrow = '<span aria-hidden="true">↗</span>';
-const chatArt = '<div class="mini-chat"><div class="mini-chat-top"><span class="mini-mark">✳</span><span>AI Chatbot</span><span class="mini-dots">•••</span></div><div class="mini-chat-body"><span class="mini-prompt">Where does curiosity lead?</span><div class="mini-response"><span class="mini-star">✳</span><div><span></span><span></span><span></span></div></div></div><div class="mini-input">Ask a question<span>↑</span></div></div>';
-const teaArt = "<div class=\"mini-browser\"><div class=\"mini-browser-top\"><span>○ ○ ○</span><span>vonschugel.github.io</span></div><div class=\"mini-tea\"><svg viewBox=\"19 0 61 61\" aria-hidden=\"true\" style=\"max-width:100px\"><g transform=\"translate(21 1.5) scale(.183)\" fill=\"currentColor\"><path d=\"M84 138C92 162 88 181 73 204C57 206 48 198 39 182C25 156 14 140 0 132L0 153C12 170 12 203 22 228C31 250 47 260 65 264C77 291 99 303 129 303H175C205 303 227 289 235 269C245 246 231 209 223 187C215 167 211 151 215 140C207 136 201 132 197 125L196 115C193 108 186 105 184 98L184 88C179 78 176 65 160 57C158 53 159 50 162 44C168 31 160 21 150 15C139 20 132 30 136 41L140 55C126 62 121 76 115 86L115 97C111 105 105 108 104 115L102 126C97 134 90 136 84 138Z\"/><path d=\"M214 153C225 128 248 129 267 138C298 151 307 176 298 197C289 219 270 233 250 244C235 251 237 267 249 276C262 284 278 269 268 257C263 251 253 257 259 263M214 153C206 168 212 184 225 187C237 190 248 177 240 169\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg><span>A little corner of the internet.</span></div></div>";
+const projectRoute = project => `projects/${project.id}/`;
+
+function projectSiteLink(project) {
+  return project.demo ? `<a class="project-website" href="${escapeHTML(project.demo)}" aria-label="Visit the ${escapeHTML(project.title)} website">Visit website</a>` : '';
+}
 
 export function renderProjects(projects) {
-  const drawings = {
-    pilot: ['CLIENT', 'REQUEST', 'MATCH', 'QUOTE'],
-    data: ['LOCAL', 'ARCHIVE', 'REVIEW', 'DATASET'],
-    browser: ['SESSION', 'ACTION', 'REVIEW', 'REPLAY'],
-  };
   return projects.map(project => {
-    const visual = project.visual || 'tea';
-    const art = drawings[visual] ? `<div class="project-schematic"><div class="project-schematic-title">● &nbsp;${drawings[visual][0]}</div><div class="project-schematic-steps">${drawings[visual].slice(1).map((step,i)=>`<span><small>0${i+1}</small>${step}</span>`).join('')}</div></div>` : (visual === 'chat' ? chatArt : teaArt);
-    const links = [project.github ? `<a href="${escapeHTML(project.github)}" target="_blank" rel="noopener noreferrer">GitHub ${arrow}</a>` : '', project.demo ? `<a href="${escapeHTML(project.demo)}" target="_blank" rel="noopener noreferrer">Public site ${arrow}</a>` : '', project.map ? `<a href="#map-detail-${escapeHTML(project.map)}">In the map <span aria-hidden="true">↑</span></a>` : ''].filter(Boolean).join('\n');
+    const name = escapeHTML(project.title);
     return `<article class="project-card" data-project="${escapeHTML(project.id)}" data-tags="${escapeHTML(project.tags.join(' ').toLowerCase())}">
-      <div class="project-art project-art--${visual}" aria-hidden="true">${art}</div>
-      <div class="project-meta"><span>${escapeHTML(project.year)}</span></div>
-      <h3>${escapeHTML(project.title)}</h3>
-      <p class="project-description">${escapeHTML(project.description)}</p>
-      <ul class="tags" aria-label="Technologies">${project.tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul>
-      <div class="project-links">${links}</div>
+      <div class="project-identity"><p class="project-date">${escapeHTML(project.year)}</p><h3><a class="project-page-link" href="${projectRoute(project)}">${name}</a></h3></div>
+      <div class="project-details"><p class="project-description">${escapeHTML(project.description)}</p>
+        <ul class="tags" aria-label="Technologies">${project.tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul></div>
+      <span class="project-open" aria-hidden="true">View project</span>
     </article>`;
   }).join('\n');
+}
+
+function renderProjectSpotlight(projects) {
+  const project = projects.find(item => item.preview && item.demo);
+  if (!project) return '';
+  return `<a class="project-spotlight" href="${escapeHTML(project.demo)}">
+    <img src="${escapeHTML(project.preview)}" alt="" width="960" height="488">
+    <span class="spotlight-caption"><strong>${escapeHTML(project.title)}</strong><span>Explore the demo</span></span>
+  </a>`;
 }
 
 export function renderArticles(articles) {
@@ -256,21 +271,26 @@ export function renderCV(cv, experience = []) {
   </div>`;
 }
 
-function renderConnections(connections, owner) {
+function publicConnections(connections = []) {
+  const published = connections.filter(entry => (entry.visibility ?? 'public') === 'public' && entry.repo);
+  const ids = new Set(published.map(entry => entry.id));
+  return published.map(entry => ({
+    ...entry,
+    relations: (entry.relations ?? []).filter(relation => ids.has(relation.to)),
+  }));
+}
+
+function renderConnections(connections, owner, projects) {
   if (!connections.length) return '';
   const byId = new Map(connections.map(entry => [entry.id, entry]));
   const relations = connections.flatMap(entry => (entry.relations || []).map(relation => ({ ...relation, from: entry.id })));
   const network = relations.length ? renderNetwork(connections, relations, escapeHTML) : '';
   const jump = (id, className = '') => `<a${className ? ` class="${className}"` : ''} href="#map-detail-${id}" data-map-jump="${id}">${escapeHTML(byId.get(id).title)}</a>`;
   const lanes = PROJECT_LANES.map(label => ({ label, projects: connections.filter(entry => entry.lane === label) })).filter(lane => lane.projects.length);
-  const initialized = connections.filter(entry => entry.repoState === 'initialized').length;
   const overview = lanes.length ? `<div class="map-overview">
     <div class="map-overview-head"><h3>Work areas</h3></div>
     <ul class="overview-metrics">
       <li class="overview-metric"><strong>${connections.length}</strong> Projects</li>
-      <li class="overview-metric"><strong>${relations.filter(item=>item.status==='connected').length}</strong> File handoffs</li>
-      <li class="overview-metric"><strong>${connections.filter(entry=>entry.visibility==='private').length}</strong> Private repos</li>
-      ${initialized ? `<li class="overview-metric"><strong>${initialized}</strong> Newly initialized</li>` : ''}
     </ul>
     <ol class="ecosystem-flow" aria-label="Projects by role">${lanes.map(lane=>`<li class="flow-stage"><h4 class="flow-stage-label">${escapeHTML(lane.label)}</h4><ul class="flow-chips">${lane.projects.map(entry=>`<li>${jump(entry.id,'flow-chip')}</li>`).join('')}</ul></li>`).join('')}</ol>
   </div>` : '';
@@ -283,6 +303,8 @@ function renderConnections(connections, owner) {
     <span class="map-node-icon" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span class="map-node-text"><strong>${escapeHTML(entry.title)}</strong><small>${escapeHTML(entry.kind)}</small></span><span class="map-node-arrow" aria-hidden="true">→</span>
   </a></li>`).join('\n');
   const panels = connections.map((entry,index) => {
+    const project = projects.find(item => item.map === entry.id);
+    const website = project ? projectSiteLink(project) : '';
     const source = entry.repo ? `<a class="map-source" href="${escapeHTML(entry.repo)}" aria-label="Source for ${escapeHTML(entry.title)}" target="_blank" rel="noopener noreferrer">Source ${arrow}</a>` : `<span class="map-source">${entry.repoState === 'initialized' ? 'Private · README only' : SOURCE_LABELS[entry.visibility]}</span>`;
     const paths = entry.paths.map(item => `<li class="map-path" data-status="${item.status}"><span class="map-status">${CONNECTION_STATUSES[item.status]}</span><div class="map-path-body">
       <h4>${escapeHTML(item.title)}</h4><p>${escapeHTML(item.description)}</p>${item.url ? `<a class="map-evidence" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.sourceLabel || 'Evidence')} ${arrow}</a>` : ''}
@@ -294,7 +316,7 @@ function renderConnections(connections, owner) {
     const previous = connections[index-1];
     const next = connections[index+1];
     return `<article class="map-panel" data-map-panel="${entry.id}" id="map-detail-${entry.id}" aria-labelledby="map-title-${entry.id}" tabindex="-1">
-      <div class="map-panel-head"><div><p class="map-kind">${escapeHTML(entry.kind)}</p><h3 id="map-title-${entry.id}">${escapeHTML(entry.title)}</h3></div>${source}</div>
+      <div class="map-panel-head"><div><p class="map-kind">${escapeHTML(entry.kind)}</p><h3 id="map-title-${entry.id}">${escapeHTML(entry.title)}</h3></div><div class="map-project-links">${website}${source}</div></div>
       <p class="map-summary">${escapeHTML(entry.summary)}</p>
       ${entry.stack.length ? `<ul class="map-stack" aria-label="Technologies">${entry.stack.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : ''}
       ${paths ? `<ul class="map-paths" aria-label="Project workflow">${paths}</ul>` : ''}
@@ -337,11 +359,15 @@ export function renderSite(template, data, year = new Date().getUTCFullYear()) {
     SUBSTACK_FEED_LINK: profile.substack ? `<link rel="alternate" type="application/rss+xml" title="${escapeHTML(publicationName)}" href="${escapeHTML(publicationPage('feed'))}">` : '',
     SUBSTACK_ARCHIVE_LINK: profile.substack ? `<a class="writing-archive mono" href="${escapeHTML(publicationPage('archive'))}" target="_blank" rel="noopener noreferrer">More on Substack ${arrow}</a>` : '',
     YEAR: String(year),
+    PROJECT_SPOTLIGHT: renderProjectSpotlight(projects),
+    PROJECT_FILTERS: ['All', 'Web', 'Data', 'Android', 'Writing']
+      .filter(tag => tag === 'All' || projects.some(project => project.tags.includes(tag)))
+      .map(tag => `<button type="button" data-filter="${tag.toLowerCase()}" aria-pressed="${tag === 'All'}">${tag}</button>`).join(''),
     PROJECTS: renderProjects(projects), WRITING: renderArticles(articles),
     get EXPERIENCE() { return renderExperience(experience); },
     get CV() { return renderCV(cv); },
     get CV_LAYOUT() { return renderCV(cv, experience); },
-    TEA_LOGO: data.teaLogo || '', CONNECTIONS: renderConnections(connections, profile.name),
+    TEA_LOGO: data.teaLogo || '', CONNECTIONS: renderConnections(publicConnections(connections), profile.name, projects),
     SOCIALS: profile.socials.map(social => `<a class="social-link" href="${escapeHTML(social.url)}"${social.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escapeHTML(social.label)} ${arrow}</a>`).join('\n'),
     SUBSTACK_LINK: profile.substack ? `<a class="text-link" href="${escapeHTML(profile.substack)}" target="_blank" rel="noopener noreferrer">Read on Substack ${arrow}</a>` : '',
   };
@@ -351,18 +377,88 @@ export function renderSite(template, data, year = new Date().getUTCFullYear()) {
   });
 }
 
-export async function renderHomepage(root = ROOT) {
+function renderProjectPage(project, data) {
+  const { profile, connections, articles } = data;
+  const entry = publicConnections(connections).find(item => item.id === project.map);
+  const details = project.notes ?? entry?.paths ?? [];
+  const tags = entry?.stack?.length ? entry.stack : project.tags;
+  const isPublication = Boolean(profile.substack && project.demo === profile.substack);
+  const reading = isPublication ? articles.filter(article => new URL(article.url).origin === new URL(project.demo).origin) : [];
+  const links = [
+    project.github && [project.github, 'Source on GitHub'],
+    project.demo && [new URL(project.demo, profile.siteUrl + '/').href, isPublication ? 'Read on Substack' : 'Visit website'],
+    entry && ['../../#map-detail-' + entry.id, 'View in project map'],
+  ].filter(Boolean);
+  const name = escapeHTML(project.title);
+  const owner = escapeHTML(profile.name);
+  const canonical = new URL(projectRoute(project), profile.siteUrl.replace(/\/+$/, '') + '/').href;
+  return `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark"><title>${name} · ${owner}</title>
+  <meta name="description" content="${escapeHTML(project.description)}">
+  <link rel="canonical" href="${escapeHTML(canonical)}">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head><body class="project-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="project-masthead"><a class="wordmark" href="../../"><img src="../../assets/favicon.svg" width="34" height="34" alt="">${owner}</a>
+    <nav aria-label="Portfolio navigation"><a href="../../#work">All projects</a></nav></header>
+  <main id="main" class="project-sheet">
+    <p class="project-date">${escapeHTML(project.year)}</p><h1>${name}</h1>
+    <p class="project-lead">${escapeHTML(project.description)}</p>
+    <div class="project-body">
+      <div class="project-content">
+        ${details.length ? `<section><h2>How it works</h2><dl>${details.map(note => `<div><dt>${escapeHTML(note.title)}</dt><dd>${escapeHTML(note.description)}</dd></div>`).join('')}</dl></section>` : ''}
+        ${reading.length ? `<section><h2>Essays</h2><ul class="project-reading">${reading.map(article => `<li><a href="${escapeHTML(article.url)}">${escapeHTML(article.title)}</a></li>`).join('')}</ul></section>` : ''}
+        ${links.length ? `<section><h2>Explore</h2><div class="project-resources">${links.map(([href, label]) => `<a href="${escapeHTML(href)}">${label}</a>`).join('')}</div></section>` : ''}
+      </div>
+      ${tags.length ? `<aside><h2>${isPublication ? 'Publication' : 'Tools'}</h2><ul class="tags">${tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul></aside>` : ''}
+    </div>
+  </main>
+</body></html>`;
+}
+
+async function siteInputs(root) {
   const [template, teaLogo, profile, projects, articles, experience, cv, connections] = await Promise.all([
     readFile(path.join(root, 'site.template.html'), 'utf8'),
     readFile(path.join(root, 'assets', 'tea-logo.svg'), 'utf8'),
     ...['profile', 'projects', 'articles', 'experience', 'cv', 'connections'].map(async name => JSON.parse(await readFile(path.join(root, 'data', `${name}.json`), 'utf8'))),
   ]);
   if (!/<svg\b/i.test(teaLogo) || !/<\/svg\s*>/i.test(teaLogo)) throw new Error('assets/tea-logo.svg must contain a complete SVG logo.');
-  return renderSite(template, { profile, projects, articles, experience, cv, connections, teaLogo: teaLogo.replace(/^\s*<\?xml[^>]*\?>\s*/i, '') });
+  return { template, data: { profile, projects, articles, experience, cv, connections, teaLogo: teaLogo.replace(/^\s*<\?xml[^>]*\?>\s*/i, '') } };
+}
+
+export async function renderHomepage(root = ROOT) {
+  const { template, data } = await siteInputs(root);
+  return renderSite(template, data);
+}
+
+async function projectDocument(project, data, root) {
+  if (project.demo === projectRoute(project)) {
+    return readFile(path.join(root, projectRoute(project), 'index.html'), 'utf8');
+  }
+  return renderProjectPage(project, data);
+}
+
+export async function previewProject(id, root = ROOT) {
+  const { data } = await siteInputs(root);
+  validateData(data);
+  const project = data.projects.find(item => item.id === id);
+  return project ? projectDocument(project, data, root) : null;
 }
 
 export async function build(root = ROOT) {
-  const html = await renderHomepage(root);
+  const { template, data } = await siteInputs(root);
+  const html = renderSite(template, data);
+  const pages = await Promise.all(data.projects.map(async project => ({
+    route: projectRoute(project), html: await projectDocument(project, data, root),
+  })));
+  const base = data.profile.siteUrl.replace(/\/+$/, '') + '/';
+  const urls = ['', ...pages.map(page => page.route)];
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(route => `  <url><loc>${escapeHTML(new URL(route, base).href)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  await writeFile(path.join(root, 'sitemap.xml'), sitemap);
   await writeFile(path.join(root, 'index.html'), html);
   const dist = path.resolve(root, 'dist');
   if (path.dirname(dist) !== path.resolve(root) || path.basename(dist) !== 'dist') throw new Error('Refusing to replace an unexpected output directory.');
@@ -370,9 +466,14 @@ export async function build(root = ROOT) {
   await mkdir(dist, { recursive: true });
   await writeFile(path.join(dist, 'index.html'), html);
   await writeFile(path.join(dist, '.nojekyll'), '');
-  for (const item of ['assets', 'about.html', 'make.html', 'shop.html', '404.html', 'robots.txt', 'sitemap.xml', 'CNAME']) {
+  for (const item of ['assets', 'projects', 'about.html', 'make.html', 'shop.html', '404.html', 'robots.txt', 'sitemap.xml', 'CNAME']) {
     try { await access(path.join(root, item)); } catch { continue; }
     await cp(path.join(root, item), path.join(dist, item), { recursive: true });
+  }
+  for (const page of pages) {
+    const directory = path.join(dist, page.route);
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, 'index.html'), page.html);
   }
   console.log('Built index.html and dist/.');
   return { html, dist };
