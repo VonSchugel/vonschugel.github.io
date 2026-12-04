@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, cp, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderNetwork } from './render-network.mjs';
+import { renderGallery, renderAtlas } from './render-gallery.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HTTP_PROTOCOLS = new Set(['https:', 'http:']);
@@ -101,7 +102,8 @@ export function validateData(data) {
     for (const key of ['id', 'title', 'description']) string(project[key], `${label}.${key}`);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(project.id) || ids.has(project.id)) throw new Error(`${label}.id must be unique and contain lowercase letters, numbers, or hyphens.`);
     ids.add(project.id);
-    if (typeof project.year !== 'string' && typeof project.year !== 'number') throw new Error(`${label}.year must be a string or number.`);
+    if (project.year != null && typeof project.year !== 'string' && typeof project.year !== 'number') throw new Error(`${label}.year must be a string or number.`);
+    if (project.group != null) string(project.group, `${label}.group`);
     if (!Array.isArray(project.tags) || project.tags.some(tag => typeof tag !== 'string')) throw new Error(`${label}.tags must be an array of strings.`);
     if (project.notes != null) {
       if (!Array.isArray(project.notes)) throw new Error(`${label}.notes must be an array.`);
@@ -163,6 +165,13 @@ export function validateData(data) {
   if (data.teaLogo != null) string(data.teaLogo, 'teaLogo', false);
   if (data.connections !== undefined) validateConnections(data.connections);
   for (const project of projects) {
+    if (project.mapLinks != null) {
+      if (!Array.isArray(project.mapLinks)) throw new Error('mapLinks must be an array.');
+      for (const edge of project.mapLinks) {
+        if (!ids.has(edge?.to) || edge.to === project.id) throw new Error('A map link must reference another project.');
+        string(edge.label, 'mapLinks.label');
+      }
+    }
     if (project.map && !data.connections?.some(entry => entry.id === project.map)) throw new Error(`Unknown map project: ${project.map}.`);
   }
   return data;
@@ -179,21 +188,12 @@ export function renderProjects(projects) {
   return projects.map(project => {
     const name = escapeHTML(project.title);
     return `<article class="project-card" data-project="${escapeHTML(project.id)}" data-tags="${escapeHTML(project.tags.join(' ').toLowerCase())}">
-      <div class="project-identity"><p class="project-date">${escapeHTML(project.year)}</p><h3><a class="project-page-link" href="${projectRoute(project)}">${name}</a></h3></div>
+      <div class="project-identity">${project.year ? `<p class="project-date">${escapeHTML(project.year)}</p>` : ''}<h3><a class="project-page-link" href="${projectRoute(project)}">${name}</a></h3></div>
       <div class="project-details"><p class="project-description">${escapeHTML(project.description)}</p>
         <ul class="tags" aria-label="Technologies">${project.tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>`;
   }).join('\n');
-}
-
-function renderProjectSpotlight(projects) {
-  const project = projects.find(item => item.preview && item.demo);
-  if (!project) return '';
-  return `<a class="project-spotlight" href="${escapeHTML(project.demo)}">
-    <img src="${escapeHTML(project.preview)}" alt="" width="960" height="488">
-    <span class="spotlight-caption"><strong>${escapeHTML(project.title)}</strong><span>Explore the demo</span></span>
-  </a>`;
 }
 
 export function renderArticles(articles) {
@@ -359,15 +359,17 @@ export function renderSite(template, data, year = new Date().getUTCFullYear()) {
     SUBSTACK_FEED_LINK: profile.substack ? `<link rel="alternate" type="application/rss+xml" title="${escapeHTML(publicationName)}" href="${escapeHTML(publicationPage('feed'))}">` : '',
     SUBSTACK_ARCHIVE_LINK: profile.substack ? `<a class="writing-archive mono" href="${escapeHTML(publicationPage('archive'))}" target="_blank" rel="noopener noreferrer">More on Substack ${arrow}</a>` : '',
     YEAR: String(year),
-    PROJECT_SPOTLIGHT: renderProjectSpotlight(projects),
-    PROJECT_FILTERS: ['All', 'Web', 'Data', 'Android', 'Writing']
+    PROJECT_SPOTLIGHT: renderGallery(projects, escapeHTML),
+    PROJECT_ATLAS: renderAtlas(projects, profile.name, escapeHTML),
+    PROJECT_FILTERS: ['All', 'Web', 'Data', 'Android', 'Writing', 'Research', 'Hardware']
       .filter(tag => tag === 'All' || projects.some(project => project.tags.includes(tag)))
       .map(tag => `<button type="button" data-filter="${tag.toLowerCase()}" aria-pressed="${tag === 'All'}">${tag}</button>`).join(''),
     PROJECTS: renderProjects(projects), WRITING: renderArticles(articles),
     get EXPERIENCE() { return renderExperience(experience); },
     get CV() { return renderCV(cv); },
     get CV_LAYOUT() { return renderCV(cv, experience); },
-    TEA_LOGO: data.teaLogo || '', CONNECTIONS: renderConnections(publicConnections(connections), profile.name, projects),
+    TEA_LOGO: data.teaLogo || '',
+    get CONNECTIONS() { return renderConnections(publicConnections(connections), profile.name, projects); },
     SOCIALS: profile.socials.map(social => `<a class="social-link" href="${escapeHTML(social.url)}"${social.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${escapeHTML(social.label)} ${arrow}</a>`).join('\n'),
     SUBSTACK_LINK: profile.substack ? `<a class="text-link" href="${escapeHTML(profile.substack)}" target="_blank" rel="noopener noreferrer">Read on Substack ${arrow}</a>` : '',
   };
@@ -378,16 +380,15 @@ export function renderSite(template, data, year = new Date().getUTCFullYear()) {
 }
 
 function renderProjectPage(project, data) {
-  const { profile, connections, articles } = data;
-  const entry = publicConnections(connections).find(item => item.id === project.map);
-  const details = project.notes ?? entry?.paths ?? [];
-  const tags = entry?.stack?.length ? entry.stack : project.tags;
+  const { profile, articles } = data;
+  const details = project.notes ?? [];
+  const tags = project.tags;
   const isPublication = Boolean(profile.substack && project.demo === profile.substack);
   const reading = isPublication ? articles.filter(article => new URL(article.url).origin === new URL(project.demo).origin) : [];
   const links = [
     project.github && [project.github, 'Source on GitHub'],
     project.demo && [new URL(project.demo, profile.siteUrl + '/').href, isPublication ? 'Read on Substack' : 'Visit website'],
-    entry && ['../../#map-detail-' + entry.id, 'View in project map'],
+    ['../../#atlas-' + project.id, 'View in project map'],
   ].filter(Boolean);
   const name = escapeHTML(project.title);
   const owner = escapeHTML(profile.name);
@@ -406,7 +407,7 @@ function renderProjectPage(project, data) {
   <header class="project-masthead"><a class="wordmark" href="../../"><img src="../../assets/favicon.svg" width="34" height="34" alt="">${owner}</a>
     <nav aria-label="Portfolio navigation"><a href="../../#work">All projects</a></nav></header>
   <main id="main" class="project-sheet">
-    <p class="project-date">${escapeHTML(project.year)}</p><h1>${name}</h1>
+    ${project.year ? `<p class="project-date">${escapeHTML(project.year)}</p>` : ''}<h1>${name}</h1>
     <p class="project-lead">${escapeHTML(project.description)}</p>
     <div class="project-body">
       <div class="project-content">

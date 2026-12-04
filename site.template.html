@@ -17,8 +17,7 @@
   {{SUBSTACK_FEED_LINK}}
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/project-ecosystem.css">
-  <link rel="stylesheet" href="assets/css/project-network.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
   <script src="assets/js/theme.js"></script>
   <script type="module" src="assets/js/main.js"></script>
   <title>{{PROFILE_NAME}} — Projects and writing</title>
@@ -28,7 +27,7 @@
   <div class="site-shell" id="top">
     <header class="site-header"><div class="header-inner">
       <a class="wordmark" href="#top" aria-label="Marqicci, home"><span class="brand-tea" id="tea-logo" aria-hidden="true">{{TEA_LOGO}}</span><span>marqicci.</span></a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#work">Projects</a><a href="#connections">Map</a><a href="#writing">Writing</a><a href="#cv">CV</a></nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="#connections">Map</a><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#cv">CV</a></nav>
       <div class="header-actions"><a class="button button--small button--outline hello-link" href="#connect">Contact</a><button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.3 14a8.5 8.5 0 0 1-10.2-10.3A8.5 8.5 0 1 0 20.3 14Z"/></svg></button></div>
     </div></header>
     <main id="main">
@@ -45,6 +44,10 @@
         </div>
         {{PROJECT_SPOTLIGHT}}
       </section>
+      <section class="connections-section section" id="connections" aria-labelledby="connections-title">
+        <div class="section-heading"><h2 id="connections-title">Project map</h2><p class="connections-intro">Select a project to see its preview.</p></div>
+        {{PROJECT_ATLAS}}
+      </section>
       <section class="work-section section" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <h2 id="work-title">Things I’ve made</h2>
@@ -53,10 +56,6 @@
         <div class="project-directory">{{PROJECTS}}</div>
         <p class="sr-only" id="filter-status" aria-live="polite"></p>
         <a class="text-link all-projects" href="{{GITHUB_URL}}?tab=repositories">More projects on GitHub</a>
-      </section>
-      <section class="connections-section section" id="connections" aria-labelledby="connections-title">
-        <div class="section-heading"><h2 id="connections-title">Project map</h2><p class="connections-intro">Explore the tools and workflows behind my public repositories.</p></div>
-        {{CONNECTIONS}}<p class="sr-only" id="map-announcement" aria-live="polite"></p>
       </section>
       <section class="writing-section section" id="writing" aria-labelledby="writing-title"><div class="section-heading"><div><h2 id="writing-title">Writing</h2><p class="publication-name">{{SUBSTACK_NAME}}</p></div>{{SUBSTACK_LINK}}</div><div class="writing-list">{{WRITING}}</div></section>
       <section class="cv-section section" id="cv" aria-labelledby="cv-title"><div class="section-heading"><h2 id="cv-title">CV</h2><div class="cv-actions"><a class="text-link" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub profile</a></div></div>{{CV_LAYOUT}}</section>

@@ -1,6 +1,7 @@
 [
   {
     "id": "thesus",
+    "group": "Research tools",
     "title": "THESUS",
     "description": "Share a Chromium session with an agent, take over a task, and replay the decisions you made.",
     "year": "2024–present",
@@ -18,8 +19,9 @@
   },
   {
     "id": "pappap-2",
+    "group": "Apps & services",
     "title": "Pappap 2.0",
-    "description": "An Android daybook for turning notes into repeatable workflows. An on-device language model drafts the next steps for review.",
+    "description": "An Android daybook for planning routines, keeping a journal, and picking up where you left off.",
     "year": "2026",
     "tags": [
       "Android",
@@ -35,6 +37,7 @@
   },
   {
     "id": "marqicci-take",
+    "group": "Publishing",
     "title": "Marqicci Take",
     "description": "My Substack publication on language and public discourse, including the essay “Deceptive Discourse.”",
     "year": "2026–present",
@@ -43,6 +46,7 @@
   },
   {
     "id": "data-osint",
+    "group": "Research tools",
     "title": "Data OSINT",
     "description": "Search local AI session archives, review examples, and export a versioned evaluation dataset.",
     "notes": [
@@ -63,6 +67,7 @@
   },
   {
     "id": "marketplace",
+    "group": "Apps & services",
     "title": "7erfa w Bricole",
     "description": "A local prototype for booking home services in Morocco. Follow a fictional job from the first request to the final quote.",
     "notes": [
@@ -83,6 +88,8 @@
   },
   {
     "id": "personal-web",
+    "group": "Publishing",
+    "mapLinks": [{"to":"thesus","label":"Hosted demo"},{"to":"marqicci-take","label":"Essay feed"}],
     "title": "Marqicci portfolio",
     "description": "A static home for my projects, essays, and CV, with an interactive map of how the projects connect.",
     "year": "2024–present",
@@ -95,5 +102,25 @@
     "visual": "tea",
     "featured": true,
     "map": "portfolio"
+  },
+  {
+    "id": "swarm-studio", "title": "Swarm Studio", "group": "Research tools",
+    "description": "A local workspace for planning research tasks and reviewing sources.", "year": "2025–present",
+    "tags": ["Research", "Local AI"], "map": "swarm-studio"
+  },
+  {
+    "id": "astig", "title": "ASTIG", "group": "Research tools",
+    "description": "A research prototype for comparing a claim with the evidence supplied for it.", "year": "2026",
+    "tags": ["Research", "Evidence"], "map": "astig"
+  },
+  {
+    "id": "support-studio", "title": "Support Studio", "group": "Apps & services",
+    "description": "A customer-support prototype for a person reviewing a case.", "tags": ["Web", "Prototype"],
+    "map": "support-studio"
+  },
+  {
+    "id": "phone-gateway", "title": "DIY Phone Gateway", "group": "Apps & services",
+    "description": "A hardware feasibility project exploring how to connect a telephone to a local computer.", "tags": ["Hardware", "Telephony"],
+    "map": "phone-gateway"
   }
 ]

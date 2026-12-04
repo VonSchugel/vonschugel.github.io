@@ -1,5 +1,5 @@
 import { initTeapot } from './teapot.js';
-import { initProjectNetwork } from './project-network.js';
+import { initProjectGallery } from './gallery.js';
 
 const themeButton = document.querySelector('.theme-toggle');
 const moon = '<path d="M20.3 14a8.5 8.5 0 0 1-10.2-10.3A8.5 8.5 0 1 0 20.3 14Z"/>';
@@ -37,6 +37,7 @@ filterGroup.addEventListener('click', event => {
 });
 
 initTeapot(document.querySelector('#tea-logo'));
+initProjectGallery();
 
 const navLinks = [...document.querySelectorAll('.main-nav a')];
 const navSections = navLinks.map(link => document.querySelector(link.hash));
@@ -62,98 +63,3 @@ function scheduleNavigationUpdate() {
 syncNavigation();
 window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
 window.addEventListener('resize', scheduleNavigationUpdate);
-
-function initProjectMap() {
-  const map = document.querySelector('[data-connection-map]');
-  if (!map) return;
-  const selectors = [...map.querySelectorAll('[data-map-select]')];
-  const panels = [...map.querySelectorAll('[data-map-panel]')];
-  const views = [...map.querySelectorAll('[data-map-view]')];
-  const modes = [...map.querySelectorAll('[data-map-mode]')];
-  const overview = map.querySelector('.map-overview');
-  const announcement = document.querySelector('#map-announcement');
-  if (!selectors.length || !panels.length) return;
-  const hasNetwork = initProjectNetwork(map, announcement);
-  const viewLabels = { network: 'the project network', tree: 'the project tree', compatibility: 'project compatibility' };
-
-  function showView(view, announce = false) {
-    if (!views.some(panel => panel.dataset.mapView === view)) return;
-    if (overview) overview.hidden = view === 'network';
-    for (const panel of views) panel.hidden = panel.dataset.mapView !== view;
-    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mapMode === view));
-    if (announce && announcement) announcement.textContent = `Showing ${viewLabels[view]}.`;
-  }
-
-  function select(id, announce = false) {
-    const selected = panels.find(panel => panel.dataset.mapPanel === id);
-    if (!selected) return;
-    for (const panel of panels) panel.hidden = panel !== selected;
-    for (const link of selectors) {
-      if (link.dataset.mapSelect === id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    }
-    for (const link of map.querySelectorAll('.flow-chip')) {
-      if (link.dataset.mapJump === id) link.dataset.active = 'true';
-      else delete link.dataset.active;
-    }
-    if (announce && announcement) announcement.textContent = 'Showing ' + selected.querySelector('h3').textContent + '.';
-    return selected;
-  }
-
-  function fromHash() {
-    if (location.hash === '#connections') {
-      showView(defaultView);
-      return true;
-    }
-    if (hasNetwork && location.hash === '#project-network') {
-      showView('network');
-      return true;
-    }
-    if (location.hash === '#project-compatibility' && modes.length) {
-      showView('compatibility');
-      return true;
-    }
-    const link = selectors.find(candidate => candidate.hash === location.hash);
-    if (link) {
-      showView('tree');
-      const selected = select(link.dataset.mapSelect);
-      selected.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-    return Boolean(link);
-  }
-
-  map.dataset.enhanced = 'true';
-  const defaultView = hasNetwork && !window.matchMedia('(max-width: 560px)').matches ? 'network' : 'tree';
-  select(selectors[0].dataset.mapSelect);
-  if (!fromHash()) showView(defaultView);
-  window.addEventListener('hashchange', fromHash);
-
-  map.addEventListener('click', event => {
-    const mode = event.target.closest('[data-map-mode]');
-    if (mode) { showView(mode.dataset.mapMode, true); return; }
-    const link = event.target.closest('[data-map-select], [data-map-jump]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    showView('tree');
-    const selected = select(link.dataset.mapSelect || link.dataset.mapJump, true);
-    if (link.hasAttribute('data-map-jump') && selected) {
-      selected.focus({preventScroll: true});
-      selected.scrollIntoView({block: 'nearest'});
-    }
-  });
-
-  map.addEventListener('keydown', event => {
-    const current = selectors.indexOf(event.target);
-    if (current < 0) return;
-    let next;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (current + 1) % selectors.length;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (current + selectors.length - 1) % selectors.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = selectors.length - 1;
-    else return;
-    event.preventDefault();
-    selectors[next].focus();
-    select(selectors[next].dataset.mapSelect, true);
-  });
-}
-initProjectMap();

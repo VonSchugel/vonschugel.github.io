@@ -71,7 +71,7 @@ test('an unconfigured publication uses a concise visible fallback without fake l
   assert.throws(() => renderSite('{{UNKNOWN_MARKER}}', data), /Unknown template marker/);
 });
 
-test('project websites use the configured destination in the directory, spotlight and map', () => {
+test('the directory and previews lead to portfolio pages while repository notes link available sites', () => {
   const data = fixture();
   data.connections = mapFixture();
   const project = data.projects[0];
@@ -79,7 +79,8 @@ test('project websites use the configured destination in the directory, spotligh
   const output = () => renderSite('{{PROJECT_SPOTLIGHT}}{{PROJECTS}}{{CONNECTIONS}}', data);
   assert.equal((output().match(/href="projects\/one\/"/g) || []).length, 3);
   project.demo = null;
-  assert.doesNotMatch(output(), /Visit website|class="project-spotlight"/);
+  assert.doesNotMatch(output(), /Visit website/);
+  assert.match(output(), /data-slide="one" href="projects\/one\/"/);
   assert.match(output(), /class="project-page-link" href="projects\/one\/"/);
   project.demo = 'https://example.org/demo';
   assert.doesNotMatch(renderSite('{{PROJECTS}}', data), /example\.org|github\.com/);
@@ -87,6 +88,25 @@ test('project websites use the configured destination in the directory, spotligh
     project.demo = invalid;
     assert.throws(output);
   }
+});
+
+test('the gallery and map include each listed project and use only its public catalog description', () => {
+  const data = fixture();
+  data.connections = mapFixture();
+  Object.assign(data.connections[1], { visibility: 'private', repo: null, summary: 'Private research notes' });
+  data.projects[0].mapLinks = [{ to: 'two', label: 'Hosted demo' }];
+  data.projects.push({ id: 'two', title: 'Second project', description: 'Public introduction.', tags: [], map: 'app' });
+  const markup = renderSite('{{PROJECT_SPOTLIGHT}}{{PROJECT_ATLAS}}', data);
+  for (const project of data.projects) {
+    assert.ok(markup.includes(`data-slide="${project.id}" href="projects/${project.id}/"`));
+    assert.ok(markup.includes(`data-station="${project.id}" href="projects/${project.id}/"`));
+    assert.ok(markup.includes(`data-atlas-panel="${project.id}"`));
+  }
+  assert.match(markup, /Hosted demo · Second project/);
+  assert.match(markup, /Public introduction/);
+  assert.doesNotMatch(markup, /Private research notes|Potential embed/);
+  data.projects[0].mapLinks[0].to = 'missing';
+  assert.throws(() => validateData(data), /another project/);
 });
 
 test('the homepage template includes edits from both CV data files', async () => {
@@ -99,6 +119,16 @@ test('the homepage template includes edits from both CV data files', async () =>
   assert.match(cvSection, /id="experience"[\s\S]*?2024[\s\S]*?Edited role[\s\S]*?A &amp; B[\s\S]*?Built &lt;tools&gt;/);
   data.experience = [];
   assert.doesNotMatch(renderSite(template, data), /id="experience"/);
+});
+
+test('the public homepage uses catalog previews and omits repository workflow descriptions', async () => {
+  const data = fixture();
+  data.connections = mapFixture();
+  data.connections[0].paths[0].description = 'Repository-only development notes';
+  const template = await readFile(new URL('../site.template.html', import.meta.url), 'utf8');
+  const html = renderSite(template, data);
+  assert.match(html, /data-atlas-panel="one"/);
+  assert.doesNotMatch(html, /Repository-only development notes|data-connection-map/);
 });
 
 test('timeline groups by start year, sorts months newest first and preserves free-form periods', () => {
