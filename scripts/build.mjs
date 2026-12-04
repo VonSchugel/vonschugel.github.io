@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, cp, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderNetwork } from './render-network.mjs';
-import { renderGallery, renderAtlas } from './render-gallery.mjs';
+import { renderGallery, renderAtlas, projectArt } from './render-gallery.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HTTP_PROTOCOLS = new Set(['https:', 'http:']);
@@ -188,7 +188,7 @@ export function renderProjects(projects) {
   return projects.map(project => {
     const name = escapeHTML(project.title);
     return `<article class="project-card" data-project="${escapeHTML(project.id)}" data-tags="${escapeHTML(project.tags.join(' ').toLowerCase())}">
-      <div class="project-identity">${project.year ? `<p class="project-date">${escapeHTML(project.year)}</p>` : ''}<h3><a class="project-page-link" href="${projectRoute(project)}">${name}</a></h3></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true">${projectArt(project,escapeHTML,true)}</span><div>${project.year ? `<p class="project-date">${escapeHTML(project.year)}</p>` : ''}<h3><a class="project-page-link" href="${projectRoute(project)}">${name}</a></h3></div></div>
       <div class="project-details"><p class="project-description">${escapeHTML(project.description)}</p>
         <ul class="tags" aria-label="Technologies">${project.tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul></div>
       <span class="project-open" aria-hidden="true">View project</span>

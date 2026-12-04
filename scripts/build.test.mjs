@@ -97,6 +97,9 @@ test('the gallery and map include each listed project and use only its public ca
   data.projects[0].mapLinks = [{ to: 'two', label: 'Hosted demo' }];
   data.projects.push({ id: 'two', title: 'Second project', description: 'Public introduction.', tags: [], map: 'app' });
   const markup = renderSite('{{PROJECT_SPOTLIGHT}}{{PROJECT_ATLAS}}', data);
+  assert.doesNotMatch(markup, /gallery-controls|spotlight-caption|data-play/);
+  const directory = renderSite('{{PROJECTS}}', data);
+  assert.equal((directory.match(/class="directory-art"/g) || []).length, data.projects.length);
   for (const project of data.projects) {
     assert.ok(markup.includes(`data-slide="${project.id}" href="projects/${project.id}/"`));
     assert.ok(markup.includes(`data-station="${project.id}" href="projects/${project.id}/"`));

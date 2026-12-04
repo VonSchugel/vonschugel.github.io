@@ -1,54 +1,57 @@
 function initGallery(gallery) {
   const slides = [...gallery.querySelectorAll('[data-slide]')];
-  const controls = gallery.querySelector('.gallery-controls');
-  if (!slides.length || !controls) return;
-  const select = controls.querySelector('select');
-  const play = controls.querySelector('[data-play]');
-  const position = controls.querySelector('.gallery-position');
-  const status = gallery.querySelector('[data-gallery-status]');
+  if (slides.length < 2) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const poster = gallery.querySelector('[data-motion-src]');
-  const still = poster?.getAttribute('src');
-  let current = 0, timer, visible = true, hovered = false, playing = !motion.matches;
+  let index = 0;
+  let visible = false;
+  let hovered = false;
+  let timer;
 
   function schedule() {
     clearTimeout(timer);
-    const running = playing && visible && !hovered && !document.hidden;
-    gallery.toggleAttribute('data-running', running);
-    play.textContent = playing ? 'Pause' : 'Play';
-    play.setAttribute('aria-label', playing ? 'Pause previews' : 'Play previews');
-    if (poster) {
-      const src = running && !motion.matches && slides[current].contains(poster) ? poster.dataset.motionSrc : still;
-      if (poster.getAttribute('src') !== src) poster.setAttribute('src', src);
-    }
-    if (running) timer = setTimeout(() => show(current + 1, false), 6500);
+    if (motion.matches || document.hidden || !visible || hovered || gallery.matches(':focus-within')) return;
+    timer = setTimeout(() => {
+      slides[index].hidden = true;
+      index = (index + 1) % slides.length;
+      slides[index].hidden = false;
+      schedule();
+    }, 6500);
   }
-  function show(index, manual) {
-    current = (index + slides.length) % slides.length;
-    gallery.toggleAttribute('data-manual-preview', manual);
-    for (const [n, slide] of slides.entries()) slide.hidden = n !== current;
-    select.value = slides[current].dataset.slide;
-    position.textContent = (current + 1) + ' / ' + slides.length;
-    if (manual) {
-      playing = false;
-      status.textContent = select.selectedOptions[0].textContent + ', preview ' + position.textContent;
-    }
-    schedule();
-  }
-  controls.hidden = false;
-  controls.querySelector('[data-back]').addEventListener('click', () => show(current - 1, true));
-  controls.querySelector('[data-forward]').addEventListener('click', () => show(current + 1, true));
-  select.addEventListener('change', () => show(select.selectedIndex, true));
-  play.addEventListener('click', () => { gallery.removeAttribute('data-manual-preview'); playing = !playing; schedule(); });
-  gallery.addEventListener('focusin', event => {
-    if (event.target !== play && event.target.matches(':focus-visible')) { playing = false; schedule(); }
-  });
-  gallery.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; schedule(); } });
+  gallery.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; schedule(); });
   gallery.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-  motion.addEventListener('change', () => { if (motion.matches) playing = false; schedule(); });
+  gallery.addEventListener('focusin', schedule);
+  gallery.addEventListener('focusout', () => queueMicrotask(schedule));
+  motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }).observe(gallery);
-  show(0, false);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(gallery);
+}
+
+function initArtwork() {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  const art = document.querySelectorAll('.gallery-art, [data-motion-src]');
+  function sync(el) {
+    const playing = visible.has(el) && !motion.matches && !document.hidden;
+    el.toggleAttribute('data-moving', playing);
+    if (el.dataset.motionSrc) {
+      const src = playing ? el.dataset.motionSrc : el.dataset.poster;
+      if (el.getAttribute('src') !== src) el.setAttribute('src', src);
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+      sync(entry.target);
+    }
+  });
+  for (const el of art) {
+    if (el.dataset.motionSrc) el.dataset.poster = el.getAttribute('src');
+    observer.observe(el);
+  }
+  const syncVisible = () => visible.forEach(sync);
+  motion.addEventListener('change', syncVisible);
+  document.addEventListener('visibilitychange', syncVisible);
 }
 
 function initAtlas(atlas) {
@@ -171,6 +174,7 @@ function initAtlas(atlas) {
 }
 
 export function initProjectGallery() {
+  initArtwork();
   document.querySelectorAll('[data-gallery]').forEach(initGallery);
   document.querySelectorAll('[data-atlas]').forEach(initAtlas);
 }
