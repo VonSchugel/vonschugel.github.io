@@ -15,7 +15,7 @@ function initGallery(gallery) {
       index = (index + 1) % slides.length;
       slides[index].hidden = false;
       schedule();
-    }, 6500);
+    }, 3000);
   }
   gallery.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; schedule(); });
   gallery.addEventListener('pointerleave', () => { hovered = false; schedule(); });
