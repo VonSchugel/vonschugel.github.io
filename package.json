@@ -11,7 +11,7 @@
     "preview": "node scripts/serve.mjs --dist",
     "update:feed": "node scripts/update-feed.mjs",
     "enrich:local": "node scripts/enrich-local.mjs",
-    "test": "node --test scripts/build.test.mjs scripts/feed.test.mjs scripts/enrich-local.test.mjs",
+    "test": "node --test scripts/build.test.mjs scripts/feed.test.mjs scripts/enrich-local.test.mjs scripts/swarm-studio.test.mjs",
     "check": "npm test && npm run build"
   }
 }

@@ -105,8 +105,8 @@
   },
   {
     "id": "swarm-studio", "title": "Swarm Studio", "group": "Research tools",
-    "description": "A local workspace for planning research tasks and reviewing sources.", "year": "2025–present",
-    "tags": ["Research", "Local AI"], "map": "swarm-studio"
+    "description": "Run parallel checks on a repair case, review the evidence, and decide what the next shift receives.", "year": "2025–present",
+    "tags": ["Python", "Local AI", "Workflows"], "map": "swarm-studio", "demo": "projects/swarm-studio/"
   },
   {
     "id": "astig", "title": "ASTIG", "group": "Research tools",

@@ -1,0 +1,46 @@
+{
+  "fixture": "Scripted delegation and review harness",
+  "recorded_on": "2026-12-11",
+  "commands": [
+    "python swarm-studio/harness.py --workers 1 --output serial.json",
+    "python swarm-studio/harness.py --workers 4 --output parallel.json"
+  ],
+  "runs": [
+    {
+      "configured_workers": 1,
+      "peak_active_workers": 1,
+      "tasks_completed": 8,
+      "task_attempts": 11,
+      "delegated_tasks": 5,
+      "review_decisions": [
+        {
+          "attempt": 1,
+          "decision": "revise"
+        },
+        {
+          "attempt": 2,
+          "decision": "approve"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "configured_workers": 4,
+      "peak_active_workers": 4,
+      "tasks_completed": 8,
+      "task_attempts": 11,
+      "delegated_tasks": 5,
+      "review_decisions": [
+        {
+          "attempt": 1,
+          "decision": "revise"
+        },
+        {
+          "attempt": 2,
+          "decision": "approve"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

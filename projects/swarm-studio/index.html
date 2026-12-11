@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Swarm Studio · Marqicci</title>
+  <meta name="description" content="Rehearse a five-task repair handoff, inspect parallel findings and compare measured runs of the Swarm Studio scheduler.">
+  <link rel="canonical" href="https://vonschugel.github.io/projects/swarm-studio/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body class="studio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="../../"><img src="../../assets/favicon.svg" width="32" height="32" alt="">Marqicci</a>
+    <nav aria-label="Portfolio"><a href="../../#work">All projects</a><a href="../../#atlas-swarm-studio">Project map</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <div><p class="kicker">Research tools / Local AI</p><h1>Swarm Studio</h1></div>
+      <p class="lead">Three workers check a repair case in parallel. You decide which draft reaches the next shift.</p>
+    </div>
+
+    <section class="bench" id="rehearsal" aria-labelledby="case-title">
+      <header class="bench-head"><div><p class="kicker">Browser rehearsal</p><h2 id="case-title">Power supply repair</h2></div><span class="phase" id="phase">Ready to run</span></header>
+      <p class="brief">A customer reports that a replacement power supply stopped working after two days. The receipt date is missing. Samir owns the follow-up.</p>
+      <div class="workspace">
+        <div class="graph">
+          <h3 class="pane-title">Task dependencies</h3>
+          <div class="workers">
+            <div class="node" data-node="symptoms"><span class="node-role">Worker</span><strong>Symptoms</strong><span class="state">Planned</span></div>
+            <div class="node" data-node="policy"><span class="node-role">Worker</span><strong>Policy</strong><span class="state">Planned</span></div>
+            <div class="node" data-node="owner"><span class="node-role">Worker</span><strong>Ownership</strong><span class="state">Planned</span></div>
+          </div>
+          <div class="join" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="node middle" data-node="draft"><strong>Synthesis</strong><span class="state">Waiting</span></div>
+          <div class="stem" aria-hidden="true"></div>
+          <div class="node middle" data-node="handoff"><strong>Shift handoff</strong><span class="state">Waiting</span></div>
+        </div>
+        <div class="inspector">
+          <p class="pane-title" id="artifact-label">Case file</p>
+          <h3 id="artifact-title">What can the desk promise?</h3>
+          <p id="artifact-body">The team needs to separate the reported fault from verified facts, check what the warranty evidence supports, and give Samir a concrete next action.</p>
+          <details id="findings" hidden><summary>Inspect the three findings</summary>
+            <dl><dt>Symptoms</dt><dd>The customer reports a failure after two days. The cause has yet to be tested.</dd>
+              <dt>Policy</dt><dd>The case contains neither a dated receipt nor warranty terms. Coverage is undetermined.</dd>
+              <dt>Ownership</dt><dd>Samir owns the follow-up. The next shift needs a specific action and an open-case status.</dd></dl>
+          </details>
+          <div id="revision-request" hidden>
+            <label for="revision">Revision request</label>
+            <select id="revision"><option value="receipt">Specify the missing proof of purchase</option><option value="test">Specify the missing technical check</option></select>
+          </div>
+          <div class="controls" id="controls" hidden>
+            <button type="button" class="primary" data-action="start">Run case</button>
+            <button type="button" class="primary" data-action="approve" hidden>Approve draft</button>
+            <button type="button" class="secondary" data-action="revise" hidden>Request revision</button>
+            <button type="button" class="secondary" data-action="reset" hidden>Reset case</button>
+          </div>
+          <p class="sr-only" role="status" id="announce"></p>
+          <noscript><p class="fallback">In the local workflow the three findings feed a synthesis. An operator can return it for revision or approve it before the handoff runs. Enable JavaScript to try those decisions here.</p></noscript>
+        </div>
+      </div>
+      <p class="bench-note">Fictional case with scripted worker replies. Running this rehearsal uses only your browser.</p>
+    </section>
+
+    <section id="harness" class="report" aria-labelledby="harness-title">
+      <div class="copy"><p class="kicker">Local run / 11 December 2026</p><h2 id="harness-title">What ran in parallel?</h2>
+        <p>In a separate eight-task exercise, the native scheduler ran the same scripted jobs with one available worker and then four. Both runs revised the first synthesis and approved the second.</p>
+        <a class="text-link" href="harness-comparison.json" download>Download the run comparison (JSON)</a>
+      </div>
+      <div class="measurements"><table><caption>Recorded harness results</caption><thead><tr><th scope="col">Measurement</th><th scope="col">1 worker</th><th scope="col">4 workers</th></tr></thead>
+        <tbody><tr><th scope="row">Peak active workers</th><td>1</td><td>4</td></tr><tr><th scope="row">Completed tasks</th><td>8</td><td>8</td></tr><tr><th scope="row">Task attempts</th><td>11</td><td>11</td></tr><tr><th scope="row">Delegated tasks</th><td>5</td><td>5</td></tr></tbody></table>
+        <p>Peak counts overlapping work. Attempts include rework and retries.</p>
+      </div>
+    </section>
+    <section class="exports" aria-labelledby="exports-title"><h2 id="exports-title">Where the evidence goes</h2>
+      <p>In the local app, an operator can export selected research captures. Two other portfolio projects read that evidence file.</p>
+      <div class="routes"><a href="../support-studio/"><strong>Support Studio</strong><span>Preview selected captures as knowledge drafts for a reviewer.</span></a>
+        <a href="../phone-gateway/"><strong>DIY Phone Gateway</strong><span>Turn the captures into source cards for hardware checks.</span></a></div>
+    </section>
+  </main>
+</body>
+</html>

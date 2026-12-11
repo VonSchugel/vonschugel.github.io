@@ -48,7 +48,7 @@
     "kind": "Local agent workbench",
     "lane": "Capture",
     "visibility": "private",
-    "summary": "A local workspace for planning research missions, assigning tasks, and reviewing collected sources.",
+    "summary": "Parallel workers collect findings, a reviewer checks the synthesis, and an approved draft feeds the handoff.",
     "repo": null,
     "stack": [
       "Python",
@@ -57,6 +57,11 @@
       "JSON / ZIP"
     ],
     "paths": [
+      {
+        "status": "connected",
+        "title": "Review a draft before handoff",
+        "description": "The repair workflow combines three independent checks. A revision reruns the synthesis and approval releases the handoff for that attempt."
+      },
       {
         "status": "connected",
         "title": "Export captured source material",
