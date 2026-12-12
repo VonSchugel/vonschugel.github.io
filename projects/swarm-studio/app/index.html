@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission control · Swarm Studio</title>
+  <meta name="description" content="Create a mission, run scripted workers, review their findings and export a handoff in your browser.">
+  <link rel="canonical" href="https://vonschugel.github.io/projects/swarm-studio/app/">
+  <link rel="icon" href="../../../assets/favicon.svg"><link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to mission</a>
+  <aside>
+    <a class="brand" href="../"><span aria-hidden="true">⋮⋮</span> Swarm Studio</a>
+    <button id="new" class="new">+ New mission</button>
+    <h2>Mission history</h2><nav id="history" aria-label="Missions"></nav>
+    <a class="project-link" href="../">Project overview</a>
+  </aside>
+  <main id="main">
+    <header><strong>Mission control</strong><span>Scripted demo</span></header>
+    <p id="notice" role="status"></p>
+    <section id="compose"><h1>New mission</h1><p>Give the workers a brief. Their reports use the evidence and open question you supply.</p>
+      <form id="create"><label>Workflow<select name="workflow"><option value="repair">Repair handoff</option><option value="bench">Bench test review</option></select></label>
+        <label>Mission name<input name="title" required maxlength="90"></label>
+        <label>Reported evidence<textarea name="evidence" required maxlength="1600" rows="3"></textarea></label>
+        <div class="pair"><label>Owner<input name="owner" required maxlength="80"></label>
+          <label>Open question<input name="question" required maxlength="250"></label></div>
+        <button class="primary">Create mission</button>
+      </form>
+    </section>
+    <section id="mission" hidden>
+      <div class="title-row"><div><p id="kind" class="eyebrow"></p><h1 id="name"></h1></div><span id="status" class="badge"></span></div>
+      <p id="brief"></p>
+      <div class="panes"><div><h2>Task board</h2><ol id="board"></ol></div>
+        <div class="review"><h2 id="review-heading">Review</h2><p id="instruction"></p>
+          <div id="draft-wrap" hidden><label for="draft">Handoff draft</label><textarea id="draft" rows="7" maxlength="3500"></textarea></div>
+          <div class="actions"><button id="run" class="primary">Run workers</button><button id="approve" class="primary" hidden>Approve handoff</button><button id="revise" hidden>Save revision</button><button id="export" hidden>Download handoff</button></div>
+        </div></div>
+    </section>
+    <footer>Demo missions are stored in this browser. Use sample information.</footer>
+    <noscript>Enable JavaScript to run the demo workspace.</noscript>
+  </main>
+</body></html>

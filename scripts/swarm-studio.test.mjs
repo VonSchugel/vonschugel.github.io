@@ -3,6 +3,25 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { advance, newCase } from '../projects/swarm-studio/studio.js';
 import { previewProject, renderHomepage } from './build.mjs';
+import { createMission, templates, duration, findings, updateMission, handoff } from '../projects/swarm-studio/app/model.js';
+
+test('demo workspace produces a handoff from the visitor’s mission and latest saved revision', () => {
+  const m = createMission({...templates.bench,workflow:'bench',owner:'Rania', evidence:'Reference reads 21 °C.'}, 'example', 100);
+  assert.throws(()=>handoff(m));
+  const started = updateMission(m,'run',200);
+  assert.equal(updateMission(started,'finish',201),started);
+  const draft = updateMission(JSON.parse(JSON.stringify(started)),'finish',200+duration);
+  assert.ok(draft.text.includes('Rania')); assert.ok(draft.text.includes(m.evidence));
+  assert.equal(findings(draft).length,3);
+  assert.equal(updateMission(draft,'approve',2500,'unreviewed text'),draft);
+  const revised = updateMission(draft,'revise',2600,'Repeat the measurement at noon.');
+  assert.equal(revised.version,2);
+  const done = updateMission(revised,'approve',2700,revised.text);
+  const exported = handoff(JSON.parse(JSON.stringify(done)));
+  assert.equal(exported.handoff,revised.text); assert.equal(exported.approved_revision,2);
+  assert.equal(exported.owner,'Rania');
+  assert.throws(()=>createMission({...templates.repair,workflow:'repair',question:'  '},'id',1));
+});
 
 test('handoff requires approval of the current synthesis', () => {
   const initial = newCase();
