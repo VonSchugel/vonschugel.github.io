@@ -4,8 +4,22 @@ const circle = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fil
 const path = (d,color,width=2,cls='') => `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linejoin="round" stroke-linecap="round" class="${cls}"/>`;
 const label = (x,y,txt,size=14,color='currentColor',cls='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" class="${cls}">${txt}</text>`;
 const bars = (x,y,widths,color) => widths.map((w,i)=>R(x,y+i*12,w,4,2,color)).join('');
-const sceneTypes = {'thesus':'browser','pappap-2':'phone','marqicci-take':'paper','data-osint':'data','marketplace':'shop','personal-web':'web','swarm-studio':'swarm','astig':'evidence','support-studio':'support','phone-gateway':'gateway'};
+const sceneTypes = {'thesus':'browser','eidos':'alignment','pappap-2':'phone','marqicci-take':'paper','data-osint':'data','marketplace':'shop','personal-web':'web','swarm-studio':'swarm','astig':'evidence','support-studio':'support','phone-gateway':'gateway'};
 const art = {
+  alignment() {
+    // In EIDOS examples/alignment.json, operation 2 maps 0 to 6 in Origin and 4 to 5 in Mirror.
+    const ink='#0e2832', accent='#ffcc8c';
+    const ring=(cx,name,labels,color)=>{
+      const nodes=[[0,-72],[51,-51],[72,0],[51,51],[0,72],[-51,51],[-72,0],[-51,-51]];
+      const edge=path('M0 -57 Q0 0 -53 0 M-44 -8 L-54 0 L-44 7',accent,3);
+      return `<g transform="translate(${cx} 134)" text-anchor="middle">` +
+        label(0,-102,name,17,color) + path('M'+nodes.map(p=>p.join(' ')).join(' L')+' Z',color,2) + edge +
+        nodes.map(([x,y],i)=>circle(x,y,14,i===0||i===6?accent:color) + label(x,y+5,labels[i],15,ink)).join('') + '</g>';
+    };
+    return R(0,0,480,240,0,ink) + ring(116,'Origin',[0,1,2,3,4,5,6,7],'#92e2cb') +
+      path('M218 134H262 M252 124L262 134L252 144','#e0f6eb',3) +
+      ring(364,'Mirror',[4,7,6,0,3,1,5,2],'#a5bff9');
+  },
   phone() {
     const ink='#362e52', purple='#7964a6';
     return R(0,0,480,240,0,'#e8e3f3') + R(67,14,122,219,19,ink) + R(73,20,110,207,14,'#fbf8ff') + R(105,23,48,6,3,ink) +

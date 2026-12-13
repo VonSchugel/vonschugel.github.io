@@ -18,6 +18,17 @@
     "preview": "projects/thesus/assets/handoff-poster.png"
   },
   {
+    "id": "eidos",
+    "group": "Research tools",
+    "title": "EIDOS",
+    "description": "Explore what agents learn in abstract worlds and test which predictions still work when labels or rules change.",
+    "year": "2026",
+    "tags": ["Python", "SQLite", "Experiments"],
+    "github": "https://github.com/VonSchugel/EIDOS",
+    "demo": "projects/eidos/",
+    "map": "eidos"
+  },
+  {
     "id": "pappap-2",
     "group": "Apps & services",
     "title": "Pappap 2.0",
@@ -89,7 +100,7 @@
   {
     "id": "personal-web",
     "group": "Publishing",
-    "mapLinks": [{"to":"thesus","label":"Hosted demo"},{"to":"marqicci-take","label":"Essay feed"}],
+    "mapLinks": [{"to":"thesus","label":"Hosted demo"},{"to":"eidos","label":"Experiment results"},{"to":"marqicci-take","label":"Essay feed"}],
     "title": "Marqicci portfolio",
     "description": "A static home for my projects, essays, and CV, with an interactive map of how the projects connect.",
     "year": "2024–present",

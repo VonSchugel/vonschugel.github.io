@@ -43,6 +43,37 @@
     ]
   },
   {
+    "id": "eidos",
+    "title": "EIDOS",
+    "kind": "Local research laboratory",
+    "lane": "Review & data",
+    "visibility": "public",
+    "summary": "Compare how agents predict transitions in abstract worlds with different labels, rules and computational budgets.",
+    "repo": "https://github.com/VonSchugel/EIDOS",
+    "stack": ["Python", "SQLite", "JavaScript"],
+    "paths": [
+      {
+        "status": "separate",
+        "title": "Run an experiment locally",
+        "description": "A seeded simulation stores events and checkpoints so a researcher can replay a run or branch from an earlier state."
+      }
+    ],
+    "relations": [
+      {
+        "to": "portfolio",
+        "status": "connected",
+        "title": "Published experiment results",
+        "description": "The portfolio hosts an interactive comparison of three experiments using saved EIDOS results.",
+        "contract": {
+          "artifact": "An HTML viewer with measurements for each seed.",
+          "transfer": "The website build copies the viewer into the public project directory.",
+          "result": "Visitors compare paired trials in their browser.",
+          "boundary": "The viewer uses previously recorded results. Running new simulations requires the local EIDOS application."
+        }
+      }
+    ]
+  },
+  {
     "id": "swarm-studio",
     "title": "Swarm Studio",
     "kind": "Local agent workbench",
