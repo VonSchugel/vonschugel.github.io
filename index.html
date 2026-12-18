@@ -18,7 +18,9 @@
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/product.css">
   <script src="assets/js/theme.js"></script>
+  <script type="module" src="assets/js/product-window.js"></script>
   <script type="module" src="assets/js/main.js"></script>
   <title>Marqicci — Projects and writing</title>
 </head>
@@ -65,48 +67,687 @@
             <a class="button button--outline" href="#cv">View CV</a>
           </div>
         </div>
-        <section class="gallery" data-gallery aria-label="Project previews"><a class="gallery-stage" data-slide="thesus" href="projects/thesus/" aria-label="Open THESUS" title="THESUS"><img class="gallery-poster" src="projects/thesus/assets/handoff-poster.png" data-motion-src="projects/thesus/assets/handoff.gif" alt="" width="960" height="488"></a><a class="gallery-stage" data-slide="eidos" href="projects/eidos/" aria-label="Open EIDOS" title="EIDOS" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#0e2832" class=""/><g transform="translate(116 134)" text-anchor="middle"><text x="0" y="-102" font-size="17" fill="#92e2cb" class="">Origin</text><path d="M0 -72 L51 -51 L72 0 L51 51 L0 72 L-51 51 L-72 0 L-51 -51 Z" stroke="#92e2cb" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><path d="M0 -57 Q0 0 -53 0 M-44 -8 L-54 0 L-44 7" stroke="#ffcc8c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><circle cx="0" cy="-72" r="14" fill="#ffcc8c"/><text x="0" y="-67" font-size="15" fill="#0e2832" class="">0</text><circle cx="51" cy="-51" r="14" fill="#92e2cb"/><text x="51" y="-46" font-size="15" fill="#0e2832" class="">1</text><circle cx="72" cy="0" r="14" fill="#92e2cb"/><text x="72" y="5" font-size="15" fill="#0e2832" class="">2</text><circle cx="51" cy="51" r="14" fill="#92e2cb"/><text x="51" y="56" font-size="15" fill="#0e2832" class="">3</text><circle cx="0" cy="72" r="14" fill="#92e2cb"/><text x="0" y="77" font-size="15" fill="#0e2832" class="">4</text><circle cx="-51" cy="51" r="14" fill="#92e2cb"/><text x="-51" y="56" font-size="15" fill="#0e2832" class="">5</text><circle cx="-72" cy="0" r="14" fill="#ffcc8c"/><text x="-72" y="5" font-size="15" fill="#0e2832" class="">6</text><circle cx="-51" cy="-51" r="14" fill="#92e2cb"/><text x="-51" y="-46" font-size="15" fill="#0e2832" class="">7</text></g><path d="M218 134H262 M252 124L262 134L252 144" stroke="#e0f6eb" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><g transform="translate(364 134)" text-anchor="middle"><text x="0" y="-102" font-size="17" fill="#a5bff9" class="">Mirror</text><path d="M0 -72 L51 -51 L72 0 L51 51 L0 72 L-51 51 L-72 0 L-51 -51 Z" stroke="#a5bff9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><path d="M0 -57 Q0 0 -53 0 M-44 -8 L-54 0 L-44 7" stroke="#ffcc8c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><circle cx="0" cy="-72" r="14" fill="#ffcc8c"/><text x="0" y="-67" font-size="15" fill="#0e2832" class="">4</text><circle cx="51" cy="-51" r="14" fill="#a5bff9"/><text x="51" y="-46" font-size="15" fill="#0e2832" class="">7</text><circle cx="72" cy="0" r="14" fill="#a5bff9"/><text x="72" y="5" font-size="15" fill="#0e2832" class="">6</text><circle cx="51" cy="51" r="14" fill="#a5bff9"/><text x="51" y="56" font-size="15" fill="#0e2832" class="">0</text><circle cx="0" cy="72" r="14" fill="#a5bff9"/><text x="0" y="77" font-size="15" fill="#0e2832" class="">3</text><circle cx="-51" cy="51" r="14" fill="#a5bff9"/><text x="-51" y="56" font-size="15" fill="#0e2832" class="">1</text><circle cx="-72" cy="0" r="14" fill="#ffcc8c"/><text x="-72" y="5" font-size="15" fill="#0e2832" class="">5</text><circle cx="-51" cy="-51" r="14" fill="#a5bff9"/><text x="-51" y="-46" font-size="15" fill="#0e2832" class="">2</text></g></svg></a><a class="gallery-stage" data-slide="pappap-2" href="projects/pappap-2/" aria-label="Open Pappap 2.0" title="Pappap 2.0" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#e8e3f3" class=""/><rect x="67" y="14" width="122" height="219" rx="19" fill="#362e52" class=""/><rect x="73" y="20" width="110" height="207" rx="14" fill="#fbf8ff" class=""/><rect x="105" y="23" width="48" height="6" rx="3" fill="#362e52" class=""/><text x="84" y="59" font-size="19" fill="#362e52" class="">Today</text><rect x="84" y="69" width="65" height="4" rx="2" fill="#c8bedc" class=""/><rect x="84" y="81" width="43" height="4" rx="2" fill="#c8bedc" class=""/><rect x="83" y="96" width="90" height="25" rx="5" fill="#f0ebf6" class=""/><circle cx="94" cy="108" r="3" fill="#7964a6"/><rect x="103" y="106" width="45" height="4" rx="2" fill="#7964a6" class=""/><rect x="83" y="128" width="90" height="25" rx="5" fill="#dfd5ef" class=""/><circle cx="94" cy="140" r="3" fill="#7964a6"/><rect x="103" y="138" width="38" height="4" rx="2" fill="#7964a6" class=""/><rect x="83" y="160" width="90" height="25" rx="5" fill="#f0ebf6" class=""/><circle cx="94" cy="172" r="3" fill="#7964a6"/><rect x="103" y="170" width="31" height="4" rx="2" fill="#7964a6" class=""/><path d="M190 124 H222 Q232 124 232 114 V87 H251" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="248" y="53" width="170" height="122" rx="12" fill="#fff" class=""/><text x="264" y="81" font-size="16" fill="#362e52" class="">Daily routine</text><circle cx="270" cy="100" r="5" fill="#d5c9eb"/><path d="M267 100l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-0"/><rect x="283" y="98" width="98" height="5" rx="2" fill="#a99ac0" class="check-step step-0"/><circle cx="270" cy="124" r="5" fill="#d5c9eb"/><path d="M267 124l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-1"/><rect x="283" y="122" width="83" height="5" rx="2" fill="#a99ac0" class="check-step step-1"/><circle cx="270" cy="148" r="5" fill="#d5c9eb"/><path d="M267 148l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-2"/><rect x="283" y="146" width="68" height="5" rx="2" fill="#a99ac0" class="check-step step-2"/></svg></a><a class="gallery-stage" data-slide="marqicci-take" href="projects/marqicci-take/" aria-label="Open Marqicci Take" title="Marqicci Take" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#e9d9bf" class=""/><g transform="rotate(-5 220 145)"><rect x="89" y="24" width="275" height="210" rx="3" fill="#c3ae8d" class=""/></g><g transform="rotate(2 244 116)"><g class="paper-sheet"><rect x="112" y="10" width="275" height="226" rx="3" fill="#fff8e9" class=""/><text x="133" y="42" font-size="13" fill="#8a482b" class="scene-mono">MARQICCI TAKE</text><path d="M133 54H365" stroke="#ac8f72" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><text x="132" y="96" font-size="33" fill="#382b25" class="scene-serif">Deceptive</text><text x="132" y="132" font-size="33" fill="#382b25" class="scene-serif">Discourse</text><path d="M134 141Q199 136 274 140" stroke="#cd7655" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="134" y="162" width="205" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="174" width="189" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="186" width="210" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="198" width="164" height="4" rx="2" fill="#c0ad95" class=""/></g></g></svg></a><a class="gallery-stage" data-slide="data-osint" href="projects/data-osint/" aria-label="Open Data OSINT" title="Data OSINT" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#152d35" class=""/><text x="37" y="44" font-size="17" fill="#e4f1ee" class="">Session archive</text><text x="313" y="44" font-size="17" fill="#e4f1ee" class="">Review set</text><rect x="35" y="65" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="77" r="3" fill="#86d6c9"/><rect x="64" y="74" width="96" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="98" width="166" height="25" rx="5" fill="#325762" class=""/><circle cx="51" cy="110" r="3" fill="#86d6c9"/><rect x="64" y="107" width="85" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="131" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="143" r="3" fill="#86d6c9"/><rect x="64" y="140" width="74" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="164" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="176" r="3" fill="#86d6c9"/><rect x="64" y="173" width="63" height="4" rx="2" fill="#a3bebc" class=""/><path d="M203 111H228 Q235 111 235 118V130 Q235 137 242 137H306" stroke="#67b4b0" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="306" y="83" width="140" height="80" rx="8" fill="#2a555b" class=""/><rect x="301" y="89" width="140" height="80" rx="8" fill="#345f60" class=""/><g class="review-card"><rect x="296" y="95" width="140" height="80" rx="8" fill="#d2ece4" class=""/><text x="310" y="123" font-size="15" fill="#264746" class="">Example</text><rect x="311" y="138" width="93" height="4" rx="2" fill="#85aba6" class=""/><rect x="311" y="150" width="63" height="4" rx="2" fill="#85aba6" class=""/><path d="M401 116l4 4 9-10" stroke="#397e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step"/></g></svg></a><a class="gallery-stage" data-slide="marketplace" href="projects/marketplace/" aria-label="Open 7erfa w Bricole" title="7erfa w Bricole" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#f0ddc4" class=""/><rect x="52" y="38" width="191" height="155" rx="9" fill="#fff7e9" class=""/><rect x="52" y="38" width="191" height="24" rx="5" fill="#b75c3a" class=""/><text x="68" y="95" font-size="19" fill="#54382a" class="">Service request</text><rect x="69" y="112" width="124" height="4" rx="2" fill="#c4a583" class=""/><rect x="69" y="124" width="95" height="4" rx="2" fill="#c4a583" class=""/><rect x="69" y="149" width="79" height="23" rx="10" fill="#ebd2af" class=""/><text x="81" y="165" font-size="12" fill="#63422e" class="">Repair</text><g class="float-card"><rect x="244" y="90" width="165" height="106" rx="9" fill="#345b48" class=""/><text x="262" y="122" font-size="19" fill="#fff7e9" class="">Quote</text><rect x="263" y="139" width="101" height="4" rx="2" fill="#a4b5a4" class=""/><rect x="263" y="151" width="72" height="4" rx="2" fill="#a4b5a4" class=""/><path d="M378 171l5 5 11-13" stroke="#eac995" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step"/></g></svg></a><a class="gallery-stage" data-slide="personal-web" href="projects/personal-web/" aria-label="Open Marqicci portfolio" title="Marqicci portfolio" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#cde1cf" class=""/><rect x="49" y="28" width="383" height="184" rx="9" fill="#f7faf3" class=""/><rect x="49" y="28" width="383" height="23" rx="7" fill="#2b493c" class=""/><circle cx="64" cy="39" r="3" fill="#cce5bc"/><circle cx="74" cy="39" r="3" fill="#85b39a"/><circle cx="84" cy="39" r="3" fill="#609077"/><text x="76" y="112" font-size="38" fill="#183328" class="">Marqicci.</text><rect x="77" y="128" width="132" height="4" rx="2" fill="#94aa98" class=""/><rect x="77" y="140" width="109" height="4" rx="2" fill="#94aa98" class=""/><rect x="77" y="165" width="84" height="17" rx="8" fill="#30553f" class=""/><path d="M259 114H289 Q294 114 294 109V85H340 M294 114V151H340" stroke="#82a88c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><circle cx="259" cy="114" r="13" fill="#426850"/><rect x="339" y="72" width="60" height="26" rx="6" fill="#9bbfa1" class="node-signal"/><rect x="339" y="138" width="60" height="26" rx="6" fill="#7ca989" class="node-signal step-2"/></svg></a><a class="gallery-stage" data-slide="swarm-studio" href="projects/swarm-studio/" aria-label="Open Swarm Studio" title="Swarm Studio" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#292a3c" class=""/><text x="34" y="41" font-size="18" fill="#f0e8ed" class="">Research plan</text><path d="M149 128H212 Q221 128 221 119V72Q221 63 230 63H295 M212 128H295 M211 128Q221 128 221 138V180Q221 189 232 189H295" stroke="#c8a9d1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="45" y="96" width="108" height="64" rx="11" fill="#c8a6d6" class=""/><text x="67" y="134" font-size="17" fill="#30273c" class="">Mission</text><rect x="295" y="44" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-0"/><circle cx="313" cy="63" r="5" fill="#e7c998"/><rect x="328" y="59" width="70" height="5" rx="2" fill="#b8abc1" class=""/><rect x="295" y="107" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-1"/><circle cx="313" cy="126" r="5" fill="#e7c998"/><rect x="328" y="122" width="61" height="5" rx="2" fill="#b8abc1" class=""/><rect x="295" y="170" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-2"/><circle cx="313" cy="189" r="5" fill="#e7c998"/><rect x="328" y="185" width="52" height="5" rx="2" fill="#b8abc1" class=""/></svg></a><a class="gallery-stage" data-slide="astig" href="projects/astig/" aria-label="Open ASTIG" title="ASTIG" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#dde5e8" class=""/><rect x="167" y="26" width="146" height="50" rx="6" fill="#344851" class=""/><text x="212" y="58" font-size="20" fill="#f0f6f6" class="">Claim</text><path d="M240 78V103 M134 123V109 Q134 103 141 103H339 Q346 103 346 110V123" stroke="#567984" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><g class="evidence-card step-0"><rect x="61" y="124" width="147" height="77" rx="8" fill="#fcffff" class=""/><text x="76" y="151" font-size="16" fill="#36515a" class="">Source A</text><rect x="76" y="165" width="90" height="4" rx="2" fill="#a0b6bd" class=""/><rect x="76" y="177" width="69" height="4" rx="2" fill="#a0b6bd" class=""/></g><g class="evidence-card step-1"><rect x="272" y="124" width="147" height="77" rx="8" fill="#fcffff" class=""/><text x="287" y="151" font-size="16" fill="#36515a" class="">Source B</text><rect x="287" y="165" width="90" height="4" rx="2" fill="#a0b6bd" class=""/><rect x="287" y="177" width="69" height="4" rx="2" fill="#a0b6bd" class=""/></g></svg></a><a class="gallery-stage" data-slide="support-studio" href="projects/support-studio/" aria-label="Open Support Studio" title="Support Studio" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#dae9e2" class=""/><rect x="54" y="30" width="372" height="179" rx="10" fill="#f8fcf9" class=""/><rect x="54" y="30" width="76" height="179" rx="8" fill="#30584d" class=""/><rect x="68" y="57" width="46" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="88" width="42" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="119" width="38" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="150" width="34" height="5" rx="2" fill="#94b2a4" class=""/><text x="148" y="60" font-size="18" fill="#2d493c" class="">Case review</text><rect x="148" y="78" width="144" height="39" rx="10" fill="#e1eae2" class=""/><rect x="162" y="91" width="92" height="4" rx="2" fill="#8fa89c" class=""/><rect x="162" y="103" width="68" height="4" rx="2" fill="#8fa89c" class=""/><g class="float-card"><rect x="223" y="129" width="177" height="45" rx="10" fill="#c3dccb" class=""/><rect x="237" y="144" width="112" height="4" rx="2" fill="#6f9986" class=""/><rect x="237" y="156" width="86" height="4" rx="2" fill="#6f9986" class=""/></g></svg></a><a class="gallery-stage" data-slide="phone-gateway" href="projects/phone-gateway/" aria-label="Open DIY Phone Gateway" title="DIY Phone Gateway" hidden><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="0" y="0" width="480" height="240" rx="0" fill="#172d37" class=""/><text x="34" y="41" font-size="18" fill="#ecf2eb" class="">Phone gateway</text><rect x="49" y="83" width="68" height="109" rx="12" fill="#bad3d6" class=""/><rect x="56" y="90" width="54" height="86" rx="7" fill="#32515e" class=""/><circle cx="83" cy="183" r="3" fill="#476674"/><path d="M121 137H164l8-25 11 50 13-69 15 77 11-33H267" stroke="#b3e4c7" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="271" y="78" width="147" height="101" rx="8" fill="#b9cdd3" class=""/><rect x="279" y="86" width="131" height="82" rx="4" fill="#2e4a57" class=""/><path d="M343 180v13 M317 194h52" stroke="#b9cdd3" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><g class="signal-readout"><rect x="298" y="108" width="71" height="4" rx="2" fill="#91bfb1" class=""/><rect x="298" y="120" width="91" height="4" rx="2" fill="#91bfb1" class=""/><rect x="298" y="132" width="50" height="4" rx="2" fill="#91bfb1" class=""/></g></svg></a></section>
+        <section class="showcase" data-window aria-label="Project previews">
+    <div class="window-shell">
+      <div class="sequence" data-product="thesus" data-phase="0" style="--tint:#c3f781">
+    <div class="window-top"><a class="scene-brand" data-slide="thesus" href="projects/thesus/" aria-label="Open THESUS"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>THESUS</a><span class="window-kind">Browser handoff</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-thesus-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-thesus-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(33 68) skewY(-22)">
+    <rect x="-4" width="130" height="104" rx="10" fill="url(#stage-thesus-edge)" opacity="0.3"/>
+    <rect width="130" height="104" rx="10" fill="url(#stage-thesus-glass)" stroke="currentColor" stroke-opacity="0.45"/>
+    <circle cx="12" cy="11" r="2.2" fill="currentColor"/><circle cx="21" cy="11" r="2.2" fill="currentColor"/><circle cx="30" cy="11" r="2.2" fill="currentColor"/><path d="M0 22h130" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g opacity=".74"><path d="M47 11h65" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g><g transform="translate(51 83) skewY(-22)">
+    <rect x="-4" width="130" height="104" rx="10" fill="url(#stage-thesus-edge)" opacity="0.5"/>
+    <rect width="130" height="104" rx="10" fill="url(#stage-thesus-glass)" stroke="currentColor" stroke-opacity="0.7"/>
+    <circle cx="12" cy="11" r="2.2" fill="currentColor"/><circle cx="21" cy="11" r="2.2" fill="currentColor"/><circle cx="30" cy="11" r="2.2" fill="currentColor"/><path d="M0 22h130" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g opacity=".74"><path d="M47 11h65" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g><g transform="translate(69 98) skewY(-22)">
+    <rect x="-4" width="130" height="104" rx="10" fill="url(#stage-thesus-edge)" opacity="0.7"/>
+    <rect width="130" height="104" rx="10" fill="url(#stage-thesus-glass)" stroke="currentColor" stroke-opacity="0.95"/>
+    <circle cx="12" cy="11" r="2.2" fill="currentColor"/><circle cx="21" cy="11" r="2.2" fill="currentColor"/><circle cx="30" cy="11" r="2.2" fill="currentColor"/><path d="M0 22h130" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g opacity=".74"><path d="M47 11h65" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path fill="currentColor" opacity=".16" d="M12 33h106v31H12z"/>
+    <g class="entry-lines"><path d="M20 43h31M20 54h65" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="12" y="75" width="51" height="15" rx="4" fill="currentColor"/>
+    <path d="M21 82h32" stroke="#152a22" stroke-width="2" stroke-linecap="round"/></g><g class="pointer"><path d="m144 109 41 25-18 4 10 20-11 6-10-21-12 13z" stroke="#111a1c" stroke-width="5" fill="currentColor" stroke-linejoin="round"/><path d="m144 109 41 25-18 4 10 20-11 6-10-21-12 13z" fill="currentColor" stroke="white" stroke-linejoin="round"/></g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 6h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM12 3v3M8 11v3m8-3v3M10 17h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent</span>
+    <strong>Workshop booking</strong>
+    <span class="scene-value">Attendee name</span>
+    <span class="scene-result">Waiting for you</span>
+    <button type="button" class="scene-action" data-act>Take control</button>
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>You</span>
+    <strong>Reservation form</strong>
+    <input class="scene-value" aria-label="Sample attendee" autocomplete="off" maxlength="32" data-name value="Ada Lovelace">
+    <span class="scene-result">Edit the sample name</span>
+    <button type="button" class="scene-action" data-act>Submit &amp; return</button>
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 6h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM12 3v3M8 11v3m8-3v3M10 17h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent</span>
+    <strong>Booking confirmed</strong>
+    <span class="scene-value" data-receipt>Ada Lovelace</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Receipt verified</span>
+    <button type="button" class="scene-action" data-act>Start again</button>
+  </div></div>
+      <span class="sample-caption">Preview · Book a workshop</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="THESUS preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Open</button><button type="button" data-step="1" aria-pressed="false"><i></i>Take over</button><button type="button" data-step="2" aria-pressed="false"><i></i>Verify</button>
+    </div>
+  </div><div class="sequence" data-product="data-osint" data-phase="0" style="--tint:#97d5ff" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="data-osint" href="projects/data-osint/" aria-label="Open Data OSINT"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Data OSINT</a><span class="window-kind">Dataset review</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-data-osint-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-data-osint-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(120 142)">
+    <path d="M-86 0v8q0 4 7 8L-9 51q9 5 18 0l70-35q7-4 7-8V0" fill="url(#stage-data-osint-edge)" stroke="currentColor" stroke-opacity=".65"/>
+    <path d="M-80-6 -10-42Q0-48 10-42L80-6Q92 0 80 6L10 42Q0 48-10 42L-80 6Q-92 0-80-6Z" fill="url(#stage-data-osint-glass)" stroke="currentColor"/>
+    <g class="plate-0" transform="matrix(.97 .5 -1 .5 0 -29)" fill="currentColor">
+    <rect x="4" y="4" width="46" height="5.5" rx="2"/><rect x="4" y="17" width="32" height="5.5" rx="2"/><rect x="4" y="30" width="46" height="5.5" rx="2"/><rect x="4" y="43" width="32" height="5.5" rx="2"/></g></g><g transform="translate(120 106)">
+    <path d="M-86 0v8q0 4 7 8L-9 51q9 5 18 0l70-35q7-4 7-8V0" fill="url(#stage-data-osint-edge)" stroke="currentColor" stroke-opacity=".65"/>
+    <path d="M-80-6 -10-42Q0-48 10-42L80-6Q92 0 80 6L10 42Q0 48-10 42L-80 6Q-92 0-80-6Z" fill="url(#stage-data-osint-glass)" stroke="currentColor"/>
+    <g class="plate-1" transform="matrix(.97 .5 -1 .5 0 -29)" fill="currentColor">
+    <rect x="4" y="4" width="46" height="5.5" rx="2"/><rect x="4" y="17" width="32" height="5.5" rx="2"/><rect x="4" y="30" width="46" height="5.5" rx="2"/><rect x="4" y="43" width="32" height="5.5" rx="2"/></g></g><g transform="translate(120 70)">
+    <path d="M-86 0v8q0 4 7 8L-9 51q9 5 18 0l70-35q7-4 7-8V0" fill="url(#stage-data-osint-edge)" stroke="currentColor" stroke-opacity=".65"/>
+    <path d="M-80-6 -10-42Q0-48 10-42L80-6Q92 0 80 6L10 42Q0 48-10 42L-80 6Q-92 0-80-6Z" fill="url(#stage-data-osint-glass)" stroke="currentColor"/>
+    <g class="plate-2" transform="matrix(.97 .5 -1 .5 0 -29)" fill="currentColor">
+    <rect x="4" y="4" width="46" height="5.5" rx="2"/><rect x="4" y="17" width="32" height="5.5" rx="2"/><rect x="4" y="30" width="46" height="5.5" rx="2"/><rect x="4" y="43" width="32" height="5.5" rx="2"/></g></g><g class="lens"><path d="M162 116l32 33" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="142" cy="94" r="31" fill="#13232c" fill-opacity=".85" stroke="currentColor" stroke-width="5"/>
+    <path d="M124 88q5-13 18-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g class="finish"><path d="m130 95 9 9 17-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Local archive</span>
+    <strong>Find a prompt</strong>
+    <span class="scene-value">“capital of Morocco”</span>
+    <span class="scene-result">1 matching session</span>
+    <button type="button" class="scene-action" data-act>Review match</button>
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Candidate</span>
+    <strong>Capital of Morocco?</strong>
+    <span class="scene-value">Rabat</span>
+    <span class="scene-result">Ready for review</span>
+    <button type="button" class="scene-action" data-act>Approve example</button>
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Version 1</span>
+    <strong>Evaluation set</strong>
+    <span class="scene-value">capitals.v1.jsonl</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>1 approved example</span>
+    <button type="button" class="scene-action" data-act>Start again</button>
+  </div></div>
+      <span class="sample-caption">Preview · Build an evaluation set</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Data OSINT preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Search</button><button type="button" data-step="1" aria-pressed="false"><i></i>Review</button><button type="button" data-step="2" aria-pressed="false"><i></i>Export</button>
+    </div>
+  </div><div class="sequence" data-product="kerys" data-phase="0" style="--tint:#f0efeb" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="kerys" href="projects/kerys/" aria-label="Open KeryS"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M5 4v16m4-9 7-7h3l-8 8 8 8h-3l-7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KeryS</a><span class="window-kind">Voice rehearsal</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-kerys-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-kerys-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(120 105)"><ellipse rx="63.839999999999996" ry="53.76" stroke="currentColor" stroke-opacity="0.27" stroke-dasharray="none" fill="none"/><ellipse rx="76" ry="64" stroke="currentColor" stroke-opacity="0.195" stroke-dasharray="none" fill="none"/><ellipse rx="89.67999999999999" ry="75.52" stroke="currentColor" stroke-opacity="0.12000000000000002" stroke-dasharray="1 5" fill="none"/>
+    <rect class="wave-bar" style="--beat:-0ms" x="-91.55" y="-2" width="3.1" height="4" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-79ms" x="-86.55" y="-2.485818846528951" width="3.1" height="4.971637693057902" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-158ms" x="-81.55" y="-3.7677146337425533" width="3.1" height="7.535429267485107" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-237ms" x="-76.55" y="-5.3574974017632035" width="3.1" height="10.714994803526407" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-316ms" x="-71.55" y="-6.562129356721472" width="3.1" height="13.124258713442943" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-395ms" x="-66.55" y="-6.639207662698939" width="3.1" height="13.278415325397878" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-474ms" x="-61.55" y="-4.96887606411139" width="3.1" height="9.93775212822278" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-553ms" x="-56.55" y="-2.792689357325706" width="3.1" height="5.585378714651412" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-632ms" x="-51.55" y="-8.609838072394005" width="3.1" height="17.21967614478801" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-711ms" x="-46.55" y="-16.03621124760823" width="3.1" height="32.07242249521646" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-790ms" x="-41.55" y="-24.264018468231928" width="3.1" height="48.528036936463856" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-869ms" x="-36.55" y="-32.24652077361537" width="3.1" height="64.49304154723075" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-948ms" x="-31.55" y="-38.87207493762767" width="3.1" height="77.74414987525535" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1027ms" x="-26.55" y="-43.15779494785762" width="3.1" height="86.31558989571523" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1106ms" x="-21.55" y="-44.42663639180778" width="3.1" height="88.85327278361557" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1185ms" x="-16.55" y="-42.43435802916239" width="3.1" height="84.86871605832478" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1264ms" x="-11.55" y="-37.42188973856715" width="3.1" height="74.8437794771343" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1343ms" x="-6.55" y="-30.082430516154005" width="3.1" height="60.16486103230801" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1422ms" x="-1.55" y="-21.448498728105722" width="3.1" height="42.896997456211444" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1501ms" x="3.45" y="-12.71913537719713" width="3.1" height="25.43827075439426" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1580ms" x="8.45" y="-5.058666410518903" width="3.1" height="10.117332821037806" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1659ms" x="13.45" y="-4.596273793828481" width="3.1" height="9.192547587656962" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1738ms" x="18.45" y="-7.686377661093755" width="3.1" height="15.37275532218751" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1817ms" x="23.45" y="-8.109107145462572" width="3.1" height="16.218214290925143" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1896ms" x="28.45" y="-6.214356500119607" width="3.1" height="12.428713000239213" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-1975ms" x="33.45" y="-2.718515195559883" width="3.1" height="5.437030391119766" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2054ms" x="38.45" y="-5.445622788119959" width="3.1" height="10.891245576239918" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2133ms" x="43.45" y="-9.313795817145134" width="3.1" height="18.62759163429027" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2212ms" x="48.45" y="-12.074539553380317" width="3.1" height="24.149079106760635" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2291ms" x="53.45" y="-13.217860952158516" width="3.1" height="26.43572190431703" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2370ms" x="58.45" y="-12.620662589657348" width="3.1" height="25.241325179314696" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2449ms" x="63.45" y="-10.55375563692541" width="3.1" height="21.10751127385082" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2528ms" x="68.45" y="-7.610608493425732" width="3.1" height="15.221216986851465" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2607ms" x="73.45" y="-4.573140703911632" width="3.1" height="9.146281407823263" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2686ms" x="78.45" y="-2.2419674527373976" width="3.1" height="4.483934905474795" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2765ms" x="83.45" y="-2.734793459619017" width="3.1" height="5.469586919238034" rx="1.55" fill="currentColor"/><rect class="wave-bar" style="--beat:-2844ms" x="88.45" y="-2.000000000000002" width="3.1" height="4.000000000000004" rx="1.55" fill="currentColor"/></g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Caller</span>
+    <strong>“We can’t sign in.”</strong>
+    <span class="scene-value">Since the update</span>
+    <span class="scene-result">Impact unknown</span>
+    <button type="button" class="scene-action" data-act>Show reply</button>
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 6h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM12 3v3M8 11v3m8-3v3M10 17h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent</span>
+    <strong>“Is everyone affected?”</strong>
+    <span class="scene-value">Two offices confirm</span>
+    <span class="scene-result">Team-wide issue</span>
+    <button type="button" class="scene-action" data-act>See private note</button>
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Private observer</span>
+    <strong>Priority support</strong>
+    <span class="scene-value">Access issue · 2 sites</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Handoff proposed</span>
+    <button type="button" class="scene-action" data-act>Start again</button>
+  </div></div>
+      <span class="sample-caption">Preview · Support call</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="KeryS preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Caller</button><button type="button" data-step="1" aria-pressed="false"><i></i>Clarify</button><button type="button" data-step="2" aria-pressed="false"><i></i>Route</button>
+    </div>
+  </div><div class="sequence" data-product="eidos" data-phase="0" style="--tint:#79ebd0" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="eidos" href="projects/eidos/" aria-label="Open EIDOS"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EIDOS</a><span class="window-kind">World alignment</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-eidos-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-eidos-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(85 89) rotate(22.5)">
+    <polygon points="-25,-60 25,-60 60,-25 60,25 25,60 -25,60 -60,25 -60,-25" fill="url(#stage-eidos-glass)" stroke="currentColor"/>
+    <circle transform="rotate(0)" cx="25" cy="-60" r="6" fill="#ffce92"/><circle transform="rotate(45)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(90)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(135)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(180)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(225)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(270)" cx="25" cy="-60" r="6" fill="#ffce92"/><circle transform="rotate(315)" cx="25" cy="-60" r="6" fill="currentColor"/><path d="M25-60Q0 0-60-25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(154 126) rotate(22.5)">
+    <polygon points="-25,-60 25,-60 60,-25 60,25 25,60 -25,60 -60,25 -60,-25" fill="url(#stage-eidos-glass)" stroke="currentColor"/>
+    <circle transform="rotate(0)" cx="25" cy="-60" r="6" fill="#ffce92"/><circle transform="rotate(45)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(90)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(135)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(180)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(225)" cx="25" cy="-60" r="6" fill="currentColor"/><circle transform="rotate(270)" cx="25" cy="-60" r="6" fill="#ffce92"/><circle transform="rotate(315)" cx="25" cy="-60" r="6" fill="currentColor"/><path d="M25-60Q0 0-60-25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Original world</span>
+    <strong>Operation 2</strong>
+    <span class="scene-value">State 0 to state 6</span>
+    <span class="scene-result">One observed move</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Mirror world</span>
+    <strong>Match the states</strong>
+    <span class="scene-value">0 maps to 4</span>
+    <span class="scene-result">6 maps to 5</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Mirror world</span>
+    <strong>Operation 2</strong>
+    <span class="scene-value">State 4 to state 5</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Same relation</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Match two worlds</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="EIDOS preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Origin</button><button type="button" data-step="1" aria-pressed="false"><i></i>Relabel</button><button type="button" data-step="2" aria-pressed="false"><i></i>Predict</button>
+    </div>
+  </div><div class="sequence" data-product="pappap-2" data-phase="0" style="--tint:#d1baff" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="pappap-2" href="projects/pappap-2/" aria-label="Open Pappap 2.0"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pappap 2.0</a><span class="window-kind">Daily journal</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-pappap-2-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-pappap-2-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(68 46) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="87" height="145" rx="16" fill="url(#stage-pappap-2-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="87" height="145" rx="16" fill="url(#stage-pappap-2-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="87" height="145" rx="16" fill="url(#stage-pappap-2-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(13 40) scale(2.6)"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M33 12h21M31 133h25" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily routine</span>
+    <strong>Reading journal</strong>
+    <span class="scene-value">Every day · 19:00</span>
+    <span class="scene-result">1 question</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Today</span>
+    <strong>What did you read?</strong>
+    <span class="scene-value">Tarski on truth</span>
+    <span class="scene-result">Answer recorded</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Journal</span>
+    <strong>Evening entry</strong>
+    <span class="scene-value">Tarski on truth</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Ready to export</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Evening routine</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Pappap 2.0 preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Schedule</button><button type="button" data-step="1" aria-pressed="false"><i></i>Write</button><button type="button" data-step="2" aria-pressed="false"><i></i>Revisit</button>
+    </div>
+  </div><div class="sequence" data-product="marqicci-take" data-phase="0" style="--tint:#ffcd92" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="marqicci-take" href="projects/marqicci-take/" aria-label="Open Marqicci Take"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Marqicci Take</a><span class="window-kind">Reading desk</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-marqicci-take-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-marqicci-take-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marqicci-take-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marqicci-take-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marqicci-take-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Essay archive</span>
+    <strong>Deceptive Discourse</strong>
+    <span class="scene-value">11 January 2026</span>
+    <span class="scene-result">Marqicci Take</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading prompt</span>
+    <strong>Who is speaking?</strong>
+    <span class="scene-value">One person or a crowd</span>
+    <span class="scene-result">Identify the voice</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Reading prompt</span>
+    <strong>What changes?</strong>
+    <span class="scene-value">Compare the two claims</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Test your reading</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Deceptive Discourse</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Marqicci Take preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Browse</button><button type="button" data-step="1" aria-pressed="false"><i></i>Read</button><button type="button" data-step="2" aria-pressed="false"><i></i>Reflect</button>
+    </div>
+  </div><div class="sequence" data-product="marketplace" data-phase="0" style="--tint:#ffcd92" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="marketplace" href="projects/marketplace/" aria-label="Open 7erfa w Bricole"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>7erfa w Bricole</a><span class="window-kind">Service booking</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-marketplace-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-marketplace-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marketplace-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marketplace-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-marketplace-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer</span>
+    <strong>Leaking kitchen tap</strong>
+    <span class="scene-value">Mohammedia</span>
+    <span class="scene-result">Visit requested</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Provider</span>
+    <strong>Replace the seal</strong>
+    <span class="scene-value">Labour and parts</span>
+    <span class="scene-result">Estimate prepared</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer review</span>
+    <strong>180 MAD total</strong>
+    <span class="scene-value">150 labour + 30 parts</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Awaiting approval</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · A repair in Morocco</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="7erfa w Bricole preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Request</button><button type="button" data-step="1" aria-pressed="false"><i></i>Inspect</button><button type="button" data-step="2" aria-pressed="false"><i></i>Quote</button>
+    </div>
+  </div><div class="sequence" data-product="personal-web" data-phase="0" style="--tint:#c3f781" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="personal-web" href="projects/personal-web/" aria-label="Open Marqicci portfolio"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Marqicci portfolio</a><span class="window-kind">Project map</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-personal-web-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-personal-web-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-personal-web-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-personal-web-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-personal-web-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Portfolio</span>
+    <strong>Research tools</strong>
+    <span class="scene-value">Choose a project</span>
+    <span class="scene-result">THESUS selected</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Project map</span>
+    <strong>Browser workspace</strong>
+    <span class="scene-value">Hosted demo</span>
+    <span class="scene-result">Open THESUS</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>THESUS</span>
+    <strong>Shared browser</strong>
+    <span class="scene-value">Workshop booking</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Take control</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Find a related project</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Marqicci portfolio preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Browse</button><button type="button" data-step="1" aria-pressed="false"><i></i>Follow</button><button type="button" data-step="2" aria-pressed="false"><i></i>Try</button>
+    </div>
+  </div><div class="sequence" data-product="swarm-studio" data-phase="0" style="--tint:#d1baff" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="swarm-studio" href="projects/swarm-studio/" aria-label="Open Swarm Studio"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Swarm Studio</a><span class="window-kind">Repair handoff</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-swarm-studio-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-swarm-studio-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-swarm-studio-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-swarm-studio-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-swarm-studio-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Repair case</span>
+    <strong>Power supply failed</strong>
+    <span class="scene-value">After two days</span>
+    <span class="scene-result">3 checks assigned</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Worker findings</span>
+    <strong>Receipt missing</strong>
+    <span class="scene-value">Coverage unknown</span>
+    <span class="scene-result">Revision requested</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved draft</span>
+    <strong>Samir to follow up</strong>
+    <span class="scene-value">Request dated receipt</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Case stays open</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Review a repair case</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Swarm Studio preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Inspect</button><button type="button" data-step="1" aria-pressed="false"><i></i>Review</button><button type="button" data-step="2" aria-pressed="false"><i></i>Handoff</button>
+    </div>
+  </div><div class="sequence" data-product="astig" data-phase="0" style="--tint:#97d5ff" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="astig" href="projects/astig/" aria-label="Open ASTIG"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ASTIG</a><span class="window-kind">Evidence review</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-astig-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-astig-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-astig-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-astig-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-astig-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Claim</span>
+    <strong>Hours extended</strong>
+    <span class="scene-value">Open until 20:00</span>
+    <span class="scene-result">Check the notice</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Notice</span>
+    <strong>“Proposed hours”</strong>
+    <span class="scene-value">Pending a vote</span>
+    <span class="scene-result">No start date</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Review</span>
+    <strong>Still unconfirmed</strong>
+    <span class="scene-value">Only a proposal</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Seek a decision</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Check a claim</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="ASTIG preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Claim</button><button type="button" data-step="1" aria-pressed="false"><i></i>Source</button><button type="button" data-step="2" aria-pressed="false"><i></i>Verdict</button>
+    </div>
+  </div><div class="sequence" data-product="support-studio" data-phase="0" style="--tint:#79ebd0" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="support-studio" href="projects/support-studio/" aria-label="Open Support Studio"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Support Studio</a><span class="window-kind">Case review</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-support-studio-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-support-studio-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-support-studio-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-support-studio-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-support-studio-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer</span>
+    <strong>“Charged twice”</strong>
+    <span class="scene-value">Order A17</span>
+    <span class="scene-result">Check the record</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Order review</span>
+    <strong>One settled charge</strong>
+    <span class="scene-value">One pending hold</span>
+    <span class="scene-result">No refund issued</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Draft</span>
+    <strong>Explain the hold</strong>
+    <span class="scene-value">Ask for a follow-up</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Awaiting review</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Review a support reply</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="Support Studio preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Intake</button><button type="button" data-step="1" aria-pressed="false"><i></i>Check</button><button type="button" data-step="2" aria-pressed="false"><i></i>Reply</button>
+    </div>
+  </div><div class="sequence" data-product="phone-gateway" data-phase="0" style="--tint:#97d5ff" hidden>
+    <div class="window-top"><a class="scene-brand" data-slide="phone-gateway" href="projects/phone-gateway/" aria-label="Open DIY Phone Gateway"><span class="mini-mark"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DIY Phone Gateway</a><span class="window-kind">Feasibility study</span></div>
+    <div class="window-view">
+      <div class="stage-art"><svg class="model" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="stage-phone-gateway-glass" x2=".8" y2="1">
+        <stop stop-color="#13211f"/><stop stop-color="currentColor" stop-opacity=".36" offset=".46"/>
+        <stop offset=".48" stop-color="#263333"/><stop offset="1" stop-color="#111819"/>
+      </linearGradient>
+      <linearGradient id="stage-phone-gateway-edge"><stop stop-color="currentColor"/><stop offset=".5" stop-color="#1a2121"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+    </defs>
+    <g opacity=".22" stroke="currentColor" stroke-width=".6" fill="none">
+      <path d="m0 133 151 76M34 112l190 95M0 169l80 40m160-68L104 209m136-108L24 209m216-68L104 209M0 181l195-98"/>
+      <path d="M120 8V202M16 105h208" stroke-dasharray="2 6"/>
+      <path d="M29 45h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M81 187h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M155 24h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 167h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="object"><g transform="translate(45 66) skewY(-20)">
+    <g transform="translate(0 0)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-phone-gateway-glass)" stroke="currentColor" stroke-opacity="0.3" />
+      </g><g transform="translate(9 9)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-phone-gateway-glass)" stroke="currentColor" stroke-opacity="0.63" />
+      </g><g transform="translate(18 18)">
+      <rect width="133" height="113" rx="16" fill="url(#stage-phone-gateway-glass)" stroke="currentColor" stroke-opacity="0.96" />
+      <g transform="translate(32 22) scale(2.9)"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+    </g></g>
+    <g class="finish seal"><circle cx="186" cy="152" r="23" stroke="#16221e" stroke-width="4" fill="currentColor"/><path d="m177 152 6 6 12-13" fill="none" stroke="#16221e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+      <div class="scene-stack"><div class="scene" data-frame="0">
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Equipment</span>
+    <strong>Analog telephone</strong>
+    <span class="scene-value">Local computer</span>
+    <span class="scene-result">Interface unknown</span>
+    
+  </div><div class="scene" data-frame="1" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Documentation</span>
+    <strong>Audio interface</strong>
+    <span class="scene-value">Isolation unspecified</span>
+    <span class="scene-result">Evidence missing</span>
+    
+  </div><div class="scene" data-frame="2" hidden>
+    <span class="scene-owner"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Bench notes</span>
+    <strong>Test deferred</strong>
+    <span class="scene-value">Check adapter specs</span>
+    <span class="scene-result"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Compatibility open</span>
+    
+  </div></div>
+      <span class="sample-caption">Preview · Check a phone interface</span>
+    </div>
+    <div class="trace-bar" role="group" aria-label="DIY Phone Gateway preview steps">
+      <button type="button" data-step="0" aria-pressed="true"><i></i>Identify</button><button type="button" data-step="1" aria-pressed="false"><i></i>Compare</button><button type="button" data-step="2" aria-pressed="false"><i></i>Record</button>
+    </div>
+  </div>
+      <button type="button" class="transport" aria-label="Play preview" data-transport hidden><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4v16l12-8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="window-pick">
+    <div class="window-choose"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><select aria-label="Preview a project"><option value="thesus">THESUS</option><option value="data-osint">Data OSINT</option><option value="kerys">KeryS</option><option value="eidos">EIDOS</option><option value="pappap-2">Pappap 2.0</option><option value="marqicci-take">Marqicci Take</option><option value="marketplace">7erfa w Bricole</option><option value="personal-web">Marqicci portfolio</option><option value="swarm-studio">Swarm Studio</option><option value="astig">ASTIG</option><option value="support-studio">Support Studio</option><option value="phone-gateway">DIY Phone Gateway</option></select><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <button type="button" data-prev aria-label="Previous project"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5v14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" data-next aria-label="Next project"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM19 5v14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="window-open" data-open href="projects/thesus/">Open project</a>
+  </div><span class="sr-only" role="status" data-window-status></span>
+  </section>
       </section>
       <section class="connections-section section" id="connections" aria-labelledby="connections-title">
         <div class="section-heading"><h2 id="connections-title">Project map</h2><p class="connections-intro">Select a project to see its preview.</p></div>
-        <div class="atlas" data-atlas><svg width="0" height="0" class="atlas-defs" aria-hidden="true" focusable="false"><defs><symbol id="art-eidos" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#0e2832" class=""/><g transform="translate(116 134)" text-anchor="middle"><text x="0" y="-102" font-size="17" fill="#92e2cb" class="">Origin</text><path d="M0 -72 L51 -51 L72 0 L51 51 L0 72 L-51 51 L-72 0 L-51 -51 Z" stroke="#92e2cb" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><path d="M0 -57 Q0 0 -53 0 M-44 -8 L-54 0 L-44 7" stroke="#ffcc8c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><circle cx="0" cy="-72" r="14" fill="#ffcc8c"/><text x="0" y="-67" font-size="15" fill="#0e2832" class="">0</text><circle cx="51" cy="-51" r="14" fill="#92e2cb"/><text x="51" y="-46" font-size="15" fill="#0e2832" class="">1</text><circle cx="72" cy="0" r="14" fill="#92e2cb"/><text x="72" y="5" font-size="15" fill="#0e2832" class="">2</text><circle cx="51" cy="51" r="14" fill="#92e2cb"/><text x="51" y="56" font-size="15" fill="#0e2832" class="">3</text><circle cx="0" cy="72" r="14" fill="#92e2cb"/><text x="0" y="77" font-size="15" fill="#0e2832" class="">4</text><circle cx="-51" cy="51" r="14" fill="#92e2cb"/><text x="-51" y="56" font-size="15" fill="#0e2832" class="">5</text><circle cx="-72" cy="0" r="14" fill="#ffcc8c"/><text x="-72" y="5" font-size="15" fill="#0e2832" class="">6</text><circle cx="-51" cy="-51" r="14" fill="#92e2cb"/><text x="-51" y="-46" font-size="15" fill="#0e2832" class="">7</text></g><path d="M218 134H262 M252 124L262 134L252 144" stroke="#e0f6eb" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><g transform="translate(364 134)" text-anchor="middle"><text x="0" y="-102" font-size="17" fill="#a5bff9" class="">Mirror</text><path d="M0 -72 L51 -51 L72 0 L51 51 L0 72 L-51 51 L-72 0 L-51 -51 Z" stroke="#a5bff9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><path d="M0 -57 Q0 0 -53 0 M-44 -8 L-54 0 L-44 7" stroke="#ffcc8c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><circle cx="0" cy="-72" r="14" fill="#ffcc8c"/><text x="0" y="-67" font-size="15" fill="#0e2832" class="">4</text><circle cx="51" cy="-51" r="14" fill="#a5bff9"/><text x="51" y="-46" font-size="15" fill="#0e2832" class="">7</text><circle cx="72" cy="0" r="14" fill="#a5bff9"/><text x="72" y="5" font-size="15" fill="#0e2832" class="">6</text><circle cx="51" cy="51" r="14" fill="#a5bff9"/><text x="51" y="56" font-size="15" fill="#0e2832" class="">0</text><circle cx="0" cy="72" r="14" fill="#a5bff9"/><text x="0" y="77" font-size="15" fill="#0e2832" class="">3</text><circle cx="-51" cy="51" r="14" fill="#a5bff9"/><text x="-51" y="56" font-size="15" fill="#0e2832" class="">1</text><circle cx="-72" cy="0" r="14" fill="#ffcc8c"/><text x="-72" y="5" font-size="15" fill="#0e2832" class="">5</text><circle cx="-51" cy="-51" r="14" fill="#a5bff9"/><text x="-51" y="-46" font-size="15" fill="#0e2832" class="">2</text></g></symbol><symbol id="art-pappap-2" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#e8e3f3" class=""/><rect x="67" y="14" width="122" height="219" rx="19" fill="#362e52" class=""/><rect x="73" y="20" width="110" height="207" rx="14" fill="#fbf8ff" class=""/><rect x="105" y="23" width="48" height="6" rx="3" fill="#362e52" class=""/><text x="84" y="59" font-size="19" fill="#362e52" class="">Today</text><rect x="84" y="69" width="65" height="4" rx="2" fill="#c8bedc" class=""/><rect x="84" y="81" width="43" height="4" rx="2" fill="#c8bedc" class=""/><rect x="83" y="96" width="90" height="25" rx="5" fill="#f0ebf6" class=""/><circle cx="94" cy="108" r="3" fill="#7964a6"/><rect x="103" y="106" width="45" height="4" rx="2" fill="#7964a6" class=""/><rect x="83" y="128" width="90" height="25" rx="5" fill="#dfd5ef" class=""/><circle cx="94" cy="140" r="3" fill="#7964a6"/><rect x="103" y="138" width="38" height="4" rx="2" fill="#7964a6" class=""/><rect x="83" y="160" width="90" height="25" rx="5" fill="#f0ebf6" class=""/><circle cx="94" cy="172" r="3" fill="#7964a6"/><rect x="103" y="170" width="31" height="4" rx="2" fill="#7964a6" class=""/><path d="M190 124 H222 Q232 124 232 114 V87 H251" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="248" y="53" width="170" height="122" rx="12" fill="#fff" class=""/><text x="264" y="81" font-size="16" fill="#362e52" class="">Daily routine</text><circle cx="270" cy="100" r="5" fill="#d5c9eb"/><path d="M267 100l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-0"/><rect x="283" y="98" width="98" height="5" rx="2" fill="#a99ac0" class="check-step step-0"/><circle cx="270" cy="124" r="5" fill="#d5c9eb"/><path d="M267 124l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-1"/><rect x="283" y="122" width="83" height="5" rx="2" fill="#a99ac0" class="check-step step-1"/><circle cx="270" cy="148" r="5" fill="#d5c9eb"/><path d="M267 148l2 2 4-5" stroke="#7964a6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step step-2"/><rect x="283" y="146" width="68" height="5" rx="2" fill="#a99ac0" class="check-step step-2"/></symbol><symbol id="art-marqicci-take" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#e9d9bf" class=""/><g transform="rotate(-5 220 145)"><rect x="89" y="24" width="275" height="210" rx="3" fill="#c3ae8d" class=""/></g><g transform="rotate(2 244 116)"><g class="paper-sheet"><rect x="112" y="10" width="275" height="226" rx="3" fill="#fff8e9" class=""/><text x="133" y="42" font-size="13" fill="#8a482b" class="scene-mono">MARQICCI TAKE</text><path d="M133 54H365" stroke="#ac8f72" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><text x="132" y="96" font-size="33" fill="#382b25" class="scene-serif">Deceptive</text><text x="132" y="132" font-size="33" fill="#382b25" class="scene-serif">Discourse</text><path d="M134 141Q199 136 274 140" stroke="#cd7655" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="134" y="162" width="205" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="174" width="189" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="186" width="210" height="4" rx="2" fill="#c0ad95" class=""/><rect x="134" y="198" width="164" height="4" rx="2" fill="#c0ad95" class=""/></g></g></symbol><symbol id="art-data-osint" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#152d35" class=""/><text x="37" y="44" font-size="17" fill="#e4f1ee" class="">Session archive</text><text x="313" y="44" font-size="17" fill="#e4f1ee" class="">Review set</text><rect x="35" y="65" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="77" r="3" fill="#86d6c9"/><rect x="64" y="74" width="96" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="98" width="166" height="25" rx="5" fill="#325762" class=""/><circle cx="51" cy="110" r="3" fill="#86d6c9"/><rect x="64" y="107" width="85" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="131" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="143" r="3" fill="#86d6c9"/><rect x="64" y="140" width="74" height="4" rx="2" fill="#a3bebc" class=""/><rect x="35" y="164" width="166" height="25" rx="5" fill="#25424c" class=""/><circle cx="51" cy="176" r="3" fill="#86d6c9"/><rect x="64" y="173" width="63" height="4" rx="2" fill="#a3bebc" class=""/><path d="M203 111H228 Q235 111 235 118V130 Q235 137 242 137H306" stroke="#67b4b0" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="306" y="83" width="140" height="80" rx="8" fill="#2a555b" class=""/><rect x="301" y="89" width="140" height="80" rx="8" fill="#345f60" class=""/><g class="review-card"><rect x="296" y="95" width="140" height="80" rx="8" fill="#d2ece4" class=""/><text x="310" y="123" font-size="15" fill="#264746" class="">Example</text><rect x="311" y="138" width="93" height="4" rx="2" fill="#85aba6" class=""/><rect x="311" y="150" width="63" height="4" rx="2" fill="#85aba6" class=""/><path d="M401 116l4 4 9-10" stroke="#397e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step"/></g></symbol><symbol id="art-marketplace" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#f0ddc4" class=""/><rect x="52" y="38" width="191" height="155" rx="9" fill="#fff7e9" class=""/><rect x="52" y="38" width="191" height="24" rx="5" fill="#b75c3a" class=""/><text x="68" y="95" font-size="19" fill="#54382a" class="">Service request</text><rect x="69" y="112" width="124" height="4" rx="2" fill="#c4a583" class=""/><rect x="69" y="124" width="95" height="4" rx="2" fill="#c4a583" class=""/><rect x="69" y="149" width="79" height="23" rx="10" fill="#ebd2af" class=""/><text x="81" y="165" font-size="12" fill="#63422e" class="">Repair</text><g class="float-card"><rect x="244" y="90" width="165" height="106" rx="9" fill="#345b48" class=""/><text x="262" y="122" font-size="19" fill="#fff7e9" class="">Quote</text><rect x="263" y="139" width="101" height="4" rx="2" fill="#a4b5a4" class=""/><rect x="263" y="151" width="72" height="4" rx="2" fill="#a4b5a4" class=""/><path d="M378 171l5 5 11-13" stroke="#eac995" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="check-step"/></g></symbol><symbol id="art-personal-web" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#cde1cf" class=""/><rect x="49" y="28" width="383" height="184" rx="9" fill="#f7faf3" class=""/><rect x="49" y="28" width="383" height="23" rx="7" fill="#2b493c" class=""/><circle cx="64" cy="39" r="3" fill="#cce5bc"/><circle cx="74" cy="39" r="3" fill="#85b39a"/><circle cx="84" cy="39" r="3" fill="#609077"/><text x="76" y="112" font-size="38" fill="#183328" class="">Marqicci.</text><rect x="77" y="128" width="132" height="4" rx="2" fill="#94aa98" class=""/><rect x="77" y="140" width="109" height="4" rx="2" fill="#94aa98" class=""/><rect x="77" y="165" width="84" height="17" rx="8" fill="#30553f" class=""/><path d="M259 114H289 Q294 114 294 109V85H340 M294 114V151H340" stroke="#82a88c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><circle cx="259" cy="114" r="13" fill="#426850"/><rect x="339" y="72" width="60" height="26" rx="6" fill="#9bbfa1" class="node-signal"/><rect x="339" y="138" width="60" height="26" rx="6" fill="#7ca989" class="node-signal step-2"/></symbol><symbol id="art-swarm-studio" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#292a3c" class=""/><text x="34" y="41" font-size="18" fill="#f0e8ed" class="">Research plan</text><path d="M149 128H212 Q221 128 221 119V72Q221 63 230 63H295 M212 128H295 M211 128Q221 128 221 138V180Q221 189 232 189H295" stroke="#c8a9d1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="45" y="96" width="108" height="64" rx="11" fill="#c8a6d6" class=""/><text x="67" y="134" font-size="17" fill="#30273c" class="">Mission</text><rect x="295" y="44" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-0"/><circle cx="313" cy="63" r="5" fill="#e7c998"/><rect x="328" y="59" width="70" height="5" rx="2" fill="#b8abc1" class=""/><rect x="295" y="107" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-1"/><circle cx="313" cy="126" r="5" fill="#e7c998"/><rect x="328" y="122" width="61" height="5" rx="2" fill="#b8abc1" class=""/><rect x="295" y="170" width="137" height="38" rx="7" fill="#6e5c78" class="node-signal step-2"/><circle cx="313" cy="189" r="5" fill="#e7c998"/><rect x="328" y="185" width="52" height="5" rx="2" fill="#b8abc1" class=""/></symbol><symbol id="art-astig" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#dde5e8" class=""/><rect x="167" y="26" width="146" height="50" rx="6" fill="#344851" class=""/><text x="212" y="58" font-size="20" fill="#f0f6f6" class="">Claim</text><path d="M240 78V103 M134 123V109 Q134 103 141 103H339 Q346 103 346 110V123" stroke="#567984" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><g class="evidence-card step-0"><rect x="61" y="124" width="147" height="77" rx="8" fill="#fcffff" class=""/><text x="76" y="151" font-size="16" fill="#36515a" class="">Source A</text><rect x="76" y="165" width="90" height="4" rx="2" fill="#a0b6bd" class=""/><rect x="76" y="177" width="69" height="4" rx="2" fill="#a0b6bd" class=""/></g><g class="evidence-card step-1"><rect x="272" y="124" width="147" height="77" rx="8" fill="#fcffff" class=""/><text x="287" y="151" font-size="16" fill="#36515a" class="">Source B</text><rect x="287" y="165" width="90" height="4" rx="2" fill="#a0b6bd" class=""/><rect x="287" y="177" width="69" height="4" rx="2" fill="#a0b6bd" class=""/></g></symbol><symbol id="art-support-studio" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#dae9e2" class=""/><rect x="54" y="30" width="372" height="179" rx="10" fill="#f8fcf9" class=""/><rect x="54" y="30" width="76" height="179" rx="8" fill="#30584d" class=""/><rect x="68" y="57" width="46" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="88" width="42" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="119" width="38" height="5" rx="2" fill="#94b2a4" class=""/><rect x="68" y="150" width="34" height="5" rx="2" fill="#94b2a4" class=""/><text x="148" y="60" font-size="18" fill="#2d493c" class="">Case review</text><rect x="148" y="78" width="144" height="39" rx="10" fill="#e1eae2" class=""/><rect x="162" y="91" width="92" height="4" rx="2" fill="#8fa89c" class=""/><rect x="162" y="103" width="68" height="4" rx="2" fill="#8fa89c" class=""/><g class="float-card"><rect x="223" y="129" width="177" height="45" rx="10" fill="#c3dccb" class=""/><rect x="237" y="144" width="112" height="4" rx="2" fill="#6f9986" class=""/><rect x="237" y="156" width="86" height="4" rx="2" fill="#6f9986" class=""/></g></symbol><symbol id="art-phone-gateway" viewBox="0 0 480 240"><rect x="0" y="0" width="480" height="240" rx="0" fill="#172d37" class=""/><text x="34" y="41" font-size="18" fill="#ecf2eb" class="">Phone gateway</text><rect x="49" y="83" width="68" height="109" rx="12" fill="#bad3d6" class=""/><rect x="56" y="90" width="54" height="86" rx="7" fill="#32515e" class=""/><circle cx="83" cy="183" r="3" fill="#476674"/><path d="M121 137H164l8-25 11 50 13-69 15 77 11-33H267" stroke="#b3e4c7" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw-trace"/><rect x="271" y="78" width="147" height="101" rx="8" fill="#b9cdd3" class=""/><rect x="279" y="86" width="131" height="82" rx="4" fill="#2e4a57" class=""/><path d="M343 180v13 M317 194h52" stroke="#b9cdd3" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" class=""/><g class="signal-readout"><rect x="298" y="108" width="71" height="4" rx="2" fill="#91bfb1" class=""/><rect x="298" y="120" width="91" height="4" rx="2" fill="#91bfb1" class=""/><rect x="298" y="132" width="50" height="4" rx="2" fill="#91bfb1" class=""/></g></symbol></defs></svg><div class="atlas-canvas">
+        <div class="atlas" data-atlas><div class="atlas-canvas">
     <div class="atlas-root">Marqicci</div><div class="atlas-lanes"><section class="atlas-lane tone-0" data-lane>
-    <h3>Research tools</h3><ul><li><a id="atlas-thesus" data-legacy-id="thesus" data-station="thesus" href="projects/thesus/"><span class="station-art"><img class="gallery-poster" src="projects/thesus/assets/handoff-poster.png" data-motion-src="projects/thesus/assets/handoff.gif" alt="" width="960" height="488"></span><span>THESUS</span></a></li><li><a id="atlas-eidos" data-legacy-id="eidos" data-station="eidos" href="projects/eidos/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-eidos"/></svg></span><span>EIDOS</span></a></li><li><a id="atlas-data-osint" data-legacy-id="data-osint" data-station="data-osint" href="projects/data-osint/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-data-osint"/></svg></span><span>Data OSINT</span></a></li><li><a id="atlas-swarm-studio" data-legacy-id="swarm-studio" data-station="swarm-studio" href="projects/swarm-studio/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-swarm-studio"/></svg></span><span>Swarm Studio</span></a></li><li><a id="atlas-astig" data-legacy-id="astig" data-station="astig" href="projects/astig/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-astig"/></svg></span><span>ASTIG</span></a></li></ul></section><section class="atlas-lane tone-1" data-lane>
-    <h3>Apps &amp; services</h3><ul><li><a id="atlas-pappap-2" data-station="pappap-2" href="projects/pappap-2/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-pappap-2"/></svg></span><span>Pappap 2.0</span></a></li><li><a id="atlas-marketplace" data-legacy-id="marketplace" data-station="marketplace" href="projects/marketplace/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marketplace"/></svg></span><span>7erfa w Bricole</span></a></li><li><a id="atlas-support-studio" data-legacy-id="support-studio" data-station="support-studio" href="projects/support-studio/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-support-studio"/></svg></span><span>Support Studio</span></a></li><li><a id="atlas-phone-gateway" data-legacy-id="phone-gateway" data-station="phone-gateway" href="projects/phone-gateway/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-phone-gateway"/></svg></span><span>DIY Phone Gateway</span></a></li></ul></section><section class="atlas-lane tone-2" data-lane>
-    <h3>Publishing</h3><ul><li><a id="atlas-marqicci-take" data-station="marqicci-take" href="projects/marqicci-take/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marqicci-take"/></svg></span><span>Marqicci Take</span></a></li><li><a id="atlas-personal-web" data-legacy-id="portfolio" data-station="personal-web" href="projects/personal-web/"><span class="station-art"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-personal-web"/></svg></span><span>Marqicci portfolio</span></a></li></ul></section></div>
+    <h3>Research tools</h3><ul><li><a id="atlas-thesus" data-legacy-id="thesus" data-station="thesus" href="projects/thesus/"><span class="station-art"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>THESUS</span></a></li><li><a id="atlas-data-osint" data-legacy-id="data-osint" data-station="data-osint" href="projects/data-osint/"><span class="station-art"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Data OSINT</span></a></li><li><a id="atlas-eidos" data-legacy-id="eidos" data-station="eidos" href="projects/eidos/"><span class="station-art"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>EIDOS</span></a></li><li><a id="atlas-swarm-studio" data-legacy-id="swarm-studio" data-station="swarm-studio" href="projects/swarm-studio/"><span class="station-art"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Swarm Studio</span></a></li><li><a id="atlas-astig" data-legacy-id="astig" data-station="astig" href="projects/astig/"><span class="station-art"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>ASTIG</span></a></li></ul></section><section class="atlas-lane tone-1" data-lane>
+    <h3>Apps &amp; services</h3><ul><li><a id="atlas-kerys" data-station="kerys" href="projects/kerys/"><span class="station-art"><span class="project-emblem" style="--tint:#f0efeb"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 4v16m4-9 7-7h3l-8 8 8 8h-3l-7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>KeryS</span></a></li><li><a id="atlas-pappap-2" data-station="pappap-2" href="projects/pappap-2/"><span class="station-art"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Pappap 2.0</span></a></li><li><a id="atlas-marketplace" data-legacy-id="marketplace" data-station="marketplace" href="projects/marketplace/"><span class="station-art"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>7erfa w Bricole</span></a></li><li><a id="atlas-support-studio" data-legacy-id="support-studio" data-station="support-studio" href="projects/support-studio/"><span class="station-art"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Support Studio</span></a></li><li><a id="atlas-phone-gateway" data-legacy-id="phone-gateway" data-station="phone-gateway" href="projects/phone-gateway/"><span class="station-art"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>DIY Phone Gateway</span></a></li></ul></section><section class="atlas-lane tone-2" data-lane>
+    <h3>Publishing</h3><ul><li><a id="atlas-marqicci-take" data-station="marqicci-take" href="projects/marqicci-take/"><span class="station-art"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Marqicci Take</span></a></li><li><a id="atlas-personal-web" data-legacy-id="portfolio" data-station="personal-web" href="projects/personal-web/"><span class="station-art"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span>Marqicci portfolio</span></a></li></ul></section></div>
     <svg class="atlas-wires" aria-hidden="true" focusable="false"></svg></div>
     <div class="atlas-panels"><article class="atlas-detail" data-atlas-panel="thesus">
-      <div class="atlas-thumbnail" aria-hidden="true"><img class="gallery-poster" src="projects/thesus/assets/handoff-poster.png" data-motion-src="projects/thesus/assets/handoff.gif" alt="" width="960" height="488"></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>THESUS</h3><p>Share a Chromium session with an agent, take over a task, and replay the decisions you made.</p><div class="atlas-related"><a data-linked-station="personal-web" href="#atlas-personal-web">Hosted demo · Marqicci portfolio</a></div></div>
-      <a class="atlas-open" href="projects/thesus/" aria-label="Open THESUS project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="eidos" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-eidos"/></svg></div>
+      <a class="atlas-open" href="projects/thesus/" aria-label="Open THESUS project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="data-osint" hidden>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div><h3>Data OSINT</h3><p>Search local AI session archives, review examples, and export a versioned evaluation dataset.</p></div>
+      <a class="atlas-open" href="projects/data-osint/" aria-label="Open Data OSINT project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="kerys" hidden>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#f0efeb"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 4v16m4-9 7-7h3l-8 8 8 8h-3l-7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div><h3>KeryS</h3><p>Rehearse a support call and compare what the caller hears with the private notes a reviewer sees.</p></div>
+      <a class="atlas-open" href="projects/kerys/" aria-label="Open KeryS project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="eidos" hidden>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>EIDOS</h3><p>Explore what agents learn in abstract worlds and test which predictions still work when labels or rules change.</p><div class="atlas-related"><a data-linked-station="personal-web" href="#atlas-personal-web">Experiment results · Marqicci portfolio</a></div></div>
       <a class="atlas-open" href="projects/eidos/" aria-label="Open EIDOS project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="pappap-2" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-pappap-2"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>Pappap 2.0</h3><p>An Android daybook for planning routines, keeping a journal, and picking up where you left off.</p></div>
       <a class="atlas-open" href="projects/pappap-2/" aria-label="Open Pappap 2.0 project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="marqicci-take" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marqicci-take"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>Marqicci Take</h3><p>My Substack publication on language and public discourse, including the essay “Deceptive Discourse.”</p><div class="atlas-related"><a data-linked-station="personal-web" href="#atlas-personal-web">Essay feed · Marqicci portfolio</a></div></div>
-      <a class="atlas-open" href="projects/marqicci-take/" aria-label="Open Marqicci Take project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="data-osint" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-data-osint"/></svg></div>
-      <div><h3>Data OSINT</h3><p>Search local AI session archives, review examples, and export a versioned evaluation dataset.</p></div>
-      <a class="atlas-open" href="projects/data-osint/" aria-label="Open Data OSINT project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="marketplace" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marketplace"/></svg></div>
+      <a class="atlas-open" href="projects/marqicci-take/" aria-label="Open Marqicci Take project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="marketplace" hidden>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>7erfa w Bricole</h3><p>A local prototype for booking home services in Morocco. Follow a fictional job from the first request to the final quote.</p></div>
       <a class="atlas-open" href="projects/marketplace/" aria-label="Open 7erfa w Bricole project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="personal-web" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-personal-web"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>Marqicci portfolio</h3><p>A static home for my projects, essays, and CV, with an interactive map of how the projects connect.</p><div class="atlas-related"><a data-linked-station="thesus" href="#atlas-thesus">Hosted demo · THESUS</a><a data-linked-station="eidos" href="#atlas-eidos">Experiment results · EIDOS</a><a data-linked-station="marqicci-take" href="#atlas-marqicci-take">Essay feed · Marqicci Take</a></div></div>
       <a class="atlas-open" href="projects/personal-web/" aria-label="Open Marqicci portfolio project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="swarm-studio" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-swarm-studio"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>Swarm Studio</h3><p>Run parallel checks on a repair case, review the evidence, and decide what the next shift receives.</p></div>
       <a class="atlas-open" href="projects/swarm-studio/" aria-label="Open Swarm Studio project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="astig" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-astig"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>ASTIG</h3><p>A research prototype for comparing a claim with the evidence supplied for it.</p></div>
       <a class="atlas-open" href="projects/astig/" aria-label="Open ASTIG project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="support-studio" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-support-studio"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>Support Studio</h3><p>A customer-support prototype for a person reviewing a case.</p></div>
       <a class="atlas-open" href="projects/support-studio/" aria-label="Open Support Studio project page">Open project</a></article><article class="atlas-detail" data-atlas-panel="phone-gateway" hidden>
-      <div class="atlas-thumbnail" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-phone-gateway"/></svg></div>
+      <div class="atlas-thumbnail" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div><h3>DIY Phone Gateway</h3><p>A hardware feasibility project exploring how to connect a telephone to a local computer.</p></div>
       <a class="atlas-open" href="projects/phone-gateway/" aria-label="Open DIY Phone Gateway project page">Open project</a></article></div><p class="sr-only" aria-live="polite" data-atlas-status></p></div>
       </section>
@@ -116,67 +757,73 @@
           <div class="project-filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="data" aria-pressed="false">Data</button><button type="button" data-filter="android" aria-pressed="false">Android</button><button type="button" data-filter="writing" aria-pressed="false">Writing</button><button type="button" data-filter="research" aria-pressed="false">Research</button><button type="button" data-filter="hardware" aria-pressed="false">Hardware</button></div>
         </div>
         <div class="project-directory"><article class="project-card" data-project="thesus" data-tags="web python chromium">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><img class="gallery-poster" src="projects/thesus/assets/handoff-poster.png" data-motion-src="projects/thesus/assets/handoff.gif" alt="" width="960" height="488"></span><div><p class="project-date">2024–present</p><h3><a class="project-page-link" href="projects/thesus/">THESUS</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2024–present</p><h3><a class="project-page-link" href="projects/thesus/">THESUS</a></h3></div></div>
       <div class="project-details"><p class="project-description">Share a Chromium session with an agent, take over a task, and replay the decisions you made.</p>
         <ul class="tags" aria-label="Technologies"><li>Web</li><li>Python</li><li>Chromium</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
+<article class="project-card" data-project="data-osint" data-tags="data python sqlite">
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/data-osint/">Data OSINT</a></h3></div></div>
+      <div class="project-details"><p class="project-description">Search local AI session archives, review examples, and export a versioned evaluation dataset.</p>
+        <ul class="tags" aria-label="Technologies"><li>Data</li><li>Python</li><li>SQLite</li></ul></div>
+      <span class="project-open" aria-hidden="true">View project</span>
+    </article>
+<article class="project-card" data-project="kerys" data-tags="web voice prototype">
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#f0efeb"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 4v16m4-9 7-7h3l-8 8 8 8h-3l-7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/kerys/">KeryS</a></h3></div></div>
+      <div class="project-details"><p class="project-description">Rehearse a support call and compare what the caller hears with the private notes a reviewer sees.</p>
+        <ul class="tags" aria-label="Technologies"><li>Web</li><li>Voice</li><li>Prototype</li></ul></div>
+      <span class="project-open" aria-hidden="true">View project</span>
+    </article>
 <article class="project-card" data-project="eidos" data-tags="python sqlite experiments">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-eidos"/></svg></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/eidos/">EIDOS</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7zM5 5l14 14M5 19 19 5M2 12h20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/eidos/">EIDOS</a></h3></div></div>
       <div class="project-details"><p class="project-description">Explore what agents learn in abstract worlds and test which predictions still work when labels or rules change.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>Experiments</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="pappap-2" data-tags="android kotlin llama.cpp">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-pappap-2"/></svg></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/pappap-2/">Pappap 2.0</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4M9 13l2 2 4-5M11 19h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/pappap-2/">Pappap 2.0</a></h3></div></div>
       <div class="project-details"><p class="project-description">An Android daybook for planning routines, keeping a journal, and picking up where you left off.</p>
         <ul class="tags" aria-label="Technologies"><li>Android</li><li>Kotlin</li><li>llama.cpp</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="marqicci-take" data-tags="writing substack">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marqicci-take"/></svg></span><div><p class="project-date">2026–present</p><h3><a class="project-page-link" href="projects/marqicci-take/">Marqicci Take</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 4q4-1 9 2 5-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15M6 9l3 1M15 10l3-1M6 13l3 1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026–present</p><h3><a class="project-page-link" href="projects/marqicci-take/">Marqicci Take</a></h3></div></div>
       <div class="project-details"><p class="project-description">My Substack publication on language and public discourse, including the essay “Deceptive Discourse.”</p>
         <ul class="tags" aria-label="Technologies"><li>Writing</li><li>Substack</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
-<article class="project-card" data-project="data-osint" data-tags="data python sqlite">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-data-osint"/></svg></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/data-osint/">Data OSINT</a></h3></div></div>
-      <div class="project-details"><p class="project-description">Search local AI session archives, review examples, and export a versioned evaluation dataset.</p>
-        <ul class="tags" aria-label="Technologies"><li>Data</li><li>Python</li><li>SQLite</li></ul></div>
-      <span class="project-open" aria-hidden="true">View project</span>
-    </article>
 <article class="project-card" data-project="marketplace" data-tags="web fastify pglite">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-marketplace"/></svg></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/marketplace/">7erfa w Bricole</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#ffcd92"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M4 10v11h16V10M2 9l3-6h14l3 6q-2 5-5 0-2 5-5 0-2 5-5 0-3 5-5 0ZM9 21v-6h6v6M9 3 7 9m8-6 2 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/marketplace/">7erfa w Bricole</a></h3></div></div>
       <div class="project-details"><p class="project-description">A local prototype for booking home services in Morocco. Follow a fictional job from the first request to the final quote.</p>
         <ul class="tags" aria-label="Technologies"><li>Web</li><li>Fastify</li><li>PGlite</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="personal-web" data-tags="web javascript">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-personal-web"/></svg></span><div><p class="project-date">2024–present</p><h3><a class="project-page-link" href="projects/personal-web/">Marqicci portfolio</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#c3f781"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2024–present</p><h3><a class="project-page-link" href="projects/personal-web/">Marqicci portfolio</a></h3></div></div>
       <div class="project-details"><p class="project-description">A static home for my projects, essays, and CV, with an interactive map of how the projects connect.</p>
         <ul class="tags" aria-label="Technologies"><li>Web</li><li>JavaScript</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="swarm-studio" data-tags="python local ai workflows">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-swarm-studio"/></svg></span><div><p class="project-date">2025–present</p><h3><a class="project-page-link" href="projects/swarm-studio/">Swarm Studio</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#d1baff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2025–present</p><h3><a class="project-page-link" href="projects/swarm-studio/">Swarm Studio</a></h3></div></div>
       <div class="project-details"><p class="project-description">Run parallel checks on a repair case, review the evidence, and decide what the next shift receives.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>Local AI</li><li>Workflows</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="astig" data-tags="research evidence">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-astig"/></svg></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/astig/">ASTIG</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M14 14l7 7M4 4a7 7 0 1 1 10 10A7 7 0 0 1 4 4ZM6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><p class="project-date">2026</p><h3><a class="project-page-link" href="projects/astig/">ASTIG</a></h3></div></div>
       <div class="project-details"><p class="project-description">A research prototype for comparing a claim with the evidence supplied for it.</p>
         <ul class="tags" aria-label="Technologies"><li>Research</li><li>Evidence</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="support-studio" data-tags="web prototype">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-support-studio"/></svg></span><div><h3><a class="project-page-link" href="projects/support-studio/">Support Studio</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#79ebd0"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H4q-1 0-1-2ZM21 11h-4v7h4M10 13h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><h3><a class="project-page-link" href="projects/support-studio/">Support Studio</a></h3></div></div>
       <div class="project-details"><p class="project-description">A customer-support prototype for a person reviewing a case.</p>
         <ul class="tags" aria-label="Technologies"><li>Web</li><li>Prototype</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>
     </article>
 <article class="project-card" data-project="phone-gateway" data-tags="hardware telephony">
-      <div class="project-identity"><span class="directory-art" aria-hidden="true"><svg class="gallery-art" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><use href="#art-phone-gateway"/></svg></span><div><h3><a class="project-page-link" href="projects/phone-gateway/">DIY Phone Gateway</a></h3></div></div>
+      <div class="project-identity"><span class="directory-art" aria-hidden="true"><span class="project-emblem" style="--tint:#97d5ff"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18v13H3zm5-3v6m8-6v6M5 14h3l2-3 3 6 2-3h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><h3><a class="project-page-link" href="projects/phone-gateway/">DIY Phone Gateway</a></h3></div></div>
       <div class="project-details"><p class="project-description">A hardware feasibility project exploring how to connect a telephone to a local computer.</p>
         <ul class="tags" aria-label="Technologies"><li>Hardware</li><li>Telephony</li></ul></div>
       <span class="project-open" aria-hidden="true">View project</span>

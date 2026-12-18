@@ -1,3 +1,5 @@
+import { productPage } from './product-page.mjs';
+import { validateStory } from './product-window.mjs';
 import { readFile, writeFile, mkdir, cp, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -102,6 +104,7 @@ export function validateData(data) {
     for (const key of ['id', 'title', 'description']) string(project[key], `${label}.${key}`);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(project.id) || ids.has(project.id)) throw new Error(`${label}.id must be unique and contain lowercase letters, numbers, or hyphens.`);
     ids.add(project.id);
+    validateStory(project.story,label);
     if (project.year != null && typeof project.year !== 'string' && typeof project.year !== 'number') throw new Error(`${label}.year must be a string or number.`);
     if (project.group != null) string(project.group, `${label}.group`);
     if (!Array.isArray(project.tags) || project.tags.some(tag => typeof tag !== 'string')) throw new Error(`${label}.tags must be an array of strings.`);
@@ -379,48 +382,6 @@ export function renderSite(template, data, year = new Date().getUTCFullYear()) {
   });
 }
 
-function renderProjectPage(project, data) {
-  const { profile, articles } = data;
-  const details = project.notes ?? [];
-  const tags = project.tags;
-  const isPublication = Boolean(profile.substack && project.demo === profile.substack);
-  const reading = isPublication ? articles.filter(article => new URL(article.url).origin === new URL(project.demo).origin) : [];
-  const links = [
-    project.github && [project.github, 'Source on GitHub'],
-    project.demo && [new URL(project.demo, profile.siteUrl + '/').href, isPublication ? 'Read on Substack' : 'Visit website'],
-    ['../../#atlas-' + project.id, 'View in project map'],
-  ].filter(Boolean);
-  const name = escapeHTML(project.title);
-  const owner = escapeHTML(profile.name);
-  const canonical = new URL(projectRoute(project), profile.siteUrl.replace(/\/+$/, '') + '/').href;
-  return `<!doctype html>
-<html lang="en"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark"><title>${name} · ${owner}</title>
-  <meta name="description" content="${escapeHTML(project.description)}">
-  <link rel="canonical" href="${escapeHTML(canonical)}">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <script src="../../assets/js/theme.js"></script>
-  <link rel="stylesheet" href="../../assets/css/styles.css">
-</head><body class="project-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="project-masthead"><a class="wordmark" href="../../"><img src="../../assets/favicon.svg" width="34" height="34" alt="">${owner}</a>
-    <nav aria-label="Portfolio navigation"><a href="../../#work">All projects</a></nav></header>
-  <main id="main" class="project-sheet">
-    ${project.year ? `<p class="project-date">${escapeHTML(project.year)}</p>` : ''}<h1>${name}</h1>
-    <p class="project-lead">${escapeHTML(project.description)}</p>
-    <div class="project-body">
-      <div class="project-content">
-        ${details.length ? `<section><h2>How it works</h2><dl>${details.map(note => `<div><dt>${escapeHTML(note.title)}</dt><dd>${escapeHTML(note.description)}</dd></div>`).join('')}</dl></section>` : ''}
-        ${reading.length ? `<section><h2>Essays</h2><ul class="project-reading">${reading.map(article => `<li><a href="${escapeHTML(article.url)}">${escapeHTML(article.title)}</a></li>`).join('')}</ul></section>` : ''}
-        ${links.length ? `<section><h2>Explore</h2><div class="project-resources">${links.map(([href, label]) => `<a href="${escapeHTML(href)}">${label}</a>`).join('')}</div></section>` : ''}
-      </div>
-      ${tags.length ? `<aside><h2>${isPublication ? 'Publication' : 'Tools'}</h2><ul class="tags">${tags.map(tag => `<li>${escapeHTML(tag)}</li>`).join('')}</ul></aside>` : ''}
-    </div>
-  </main>
-</body></html>`;
-}
-
 async function siteInputs(root) {
   const [template, teaLogo, profile, projects, articles, experience, cv, connections] = await Promise.all([
     readFile(path.join(root, 'site.template.html'), 'utf8'),
@@ -436,11 +397,8 @@ export async function renderHomepage(root = ROOT) {
   return renderSite(template, data);
 }
 
-async function projectDocument(project, data, root) {
-  if (project.demo === projectRoute(project)) {
-    return readFile(path.join(root, projectRoute(project), 'index.html'), 'utf8');
-  }
-  return renderProjectPage(project, data);
+function projectDocument(project, data, root) {
+  return productPage(project, data, root, escapeHTML);
 }
 
 export async function previewProject(id, root = ROOT) {

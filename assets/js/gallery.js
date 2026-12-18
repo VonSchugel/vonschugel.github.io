@@ -1,59 +1,3 @@
-function initGallery(gallery) {
-  const slides = [...gallery.querySelectorAll('[data-slide]')];
-  if (slides.length < 2) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0;
-  let visible = false;
-  let hovered = false;
-  let timer;
-
-  function schedule() {
-    clearTimeout(timer);
-    if (motion.matches || document.hidden || !visible || hovered || gallery.matches(':focus-within')) return;
-    timer = setTimeout(() => {
-      slides[index].hidden = true;
-      index = (index + 1) % slides.length;
-      slides[index].hidden = false;
-      schedule();
-    }, 3000);
-  }
-  gallery.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; schedule(); });
-  gallery.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-  gallery.addEventListener('focusin', schedule);
-  gallery.addEventListener('focusout', () => queueMicrotask(schedule));
-  motion.addEventListener('change', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(gallery);
-}
-
-function initArtwork() {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  const art = document.querySelectorAll('.gallery-art, [data-motion-src]');
-  function sync(el) {
-    const playing = visible.has(el) && !motion.matches && !document.hidden;
-    el.toggleAttribute('data-moving', playing);
-    if (el.dataset.motionSrc) {
-      const src = playing ? el.dataset.motionSrc : el.dataset.poster;
-      if (el.getAttribute('src') !== src) el.setAttribute('src', src);
-    }
-  }
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-      sync(entry.target);
-    }
-  });
-  for (const el of art) {
-    if (el.dataset.motionSrc) el.dataset.poster = el.getAttribute('src');
-    observer.observe(el);
-  }
-  const syncVisible = () => visible.forEach(sync);
-  motion.addEventListener('change', syncVisible);
-  document.addEventListener('visibilitychange', syncVisible);
-}
-
 function initAtlas(atlas) {
   const canvas = atlas.querySelector('.atlas-canvas');
   const svg = atlas.querySelector('.atlas-wires');
@@ -174,8 +118,6 @@ function initAtlas(atlas) {
 }
 
 export function initProjectGallery() {
-  initArtwork();
-  document.querySelectorAll('[data-gallery]').forEach(initGallery);
   document.querySelectorAll('[data-atlas]').forEach(initAtlas);
 }
 

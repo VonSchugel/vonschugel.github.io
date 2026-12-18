@@ -1,34 +1,5 @@
-/* The hero is a single linked artwork. Map and directory thumbnails use the same scenes. */
-.gallery { align-self: center; min-width: 0; width: 100%; max-width: 620px; }
-.gallery-stage, .atlas-thumbnail { display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 7px; background: #16271e; }
-.gallery-stage { border: 1px solid var(--line); border-radius: 12px; }
-.gallery-stage :is(svg,img), .atlas-thumbnail :is(svg,img), .directory-art :is(svg,img) { display: block; width: 100%; height: 100%; object-fit: contain; }
-.gallery-art { font-family: Geist, Arial, sans-serif; font-weight: 580; --art-play: paused; }
-.gallery-art[data-moving] { --art-play: running; }
-.scene-serif { font-family: Georgia, serif; }
-.scene-mono { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; }
-.gallery :focus-visible, .atlas :focus-visible { outline: 2px solid #a0c883; outline-offset: 3px; }
+/* The catalog uses the same project marks as the preview window. */
 .project-identity { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 18px); }
-.directory-art { display: block; flex: 0 0 clamp(66px, 8vw, 116px); aspect-ratio: 2; overflow: hidden; border-radius: 6px; background: #22382c; }
-@keyframes scene-enter { from { opacity: .45; } to { opacity: 1; } }
-@keyframes scene-dash { to { stroke-dashoffset: -54; } }
-@keyframes scene-lift { 0%, 20%, 100% { transform: translateY(3px); } 55%, 70% { transform: translateY(-11px); } }
-@keyframes scene-slide { 0%, 18%, 100% { transform: translateX(0); } 55%, 72% { transform: translateX(12px); } }
-@keyframes scene-pulse { 0%, 100% { opacity: .5; } 40%, 65% { opacity: 1; } }
-@keyframes scene-write { 0%, 16%, 100% { transform: scaleX(.25); } 55%, 78% { transform: scaleX(1); } }
-@keyframes demo-inspect { 0%, 15%, 100% { transform: scale(1); } 55%, 70% { transform: scale(1.28); } }
-@media (prefers-reduced-motion: no-preference) {
-  :is(.station-art,.directory-art) .gallery-poster[data-moving] { transform-origin: 30% 65%; animation: demo-inspect 4.6s ease-in-out infinite; }
-  .gallery-stage:not([hidden]), .atlas-detail:not([hidden]) { animation: scene-enter .3s ease-out; }
-  .draw-trace { stroke-dasharray: 17 10; animation: scene-dash 2s linear infinite; }
-  .paper-sheet, .float-card, .evidence-card { animation: scene-lift 3.6s ease-in-out infinite; }
-  .review-card { animation: scene-slide 3.2s ease-in-out infinite; }
-  .check-step, .node-signal { animation: scene-pulse 2.5s ease-in-out infinite; }
-  .signal-readout { transform-box: fill-box; transform-origin: left center; animation: scene-write 3s ease-in-out infinite; }
-  .step-1 { animation-delay: -.7s; }
-  .step-2 { animation-delay: -1.4s; }
-  :is(.draw-trace,.paper-sheet,.float-card,.evidence-card,.review-card,.check-step,.node-signal,.signal-readout) { animation-play-state: var(--art-play, paused); }
-}
 .atlas { --atlas-bg: #15241e; --atlas-panel: #1d3027; background: var(--atlas-bg); color: #f3f7ee; border-radius: 17px; overflow: clip; border: 1px solid #3c5043; }
 .atlas .tone-0 { --lane-color: #bce9a9; }
 .atlas .tone-1 { --lane-color: #9ccee7; }

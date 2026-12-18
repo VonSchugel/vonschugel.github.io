@@ -15,7 +15,78 @@
     "visual": "browser",
     "featured": true,
     "map": "thesus",
-    "preview": "projects/thesus/assets/handoff-poster.png"
+    "preview": "projects/thesus/assets/handoff-poster.png",
+    "story": {
+      "art": "browser",
+      "tone": "lime",
+      "kind": "Browser handoff",
+      "task": "Book a workshop",
+      "why": "When an agent reaches a form that needs your judgment, opening another browser loses the context.",
+      "how": "Take control of the open tab, submit the sample name, then let the agent check the receipt.",
+      "know": "The local workspace pairs Chromium with a SQLite session history. Replay the decisions alongside the page they affected.",
+      "steps": [
+        {"label":"Open","actor":"Agent","title":"Workshop booking","value":"Attendee name","result":"Waiting for you"},
+        {"label":"Take over","actor":"You","title":"Reservation form","value":"Ada Lovelace","result":"Edit the sample name"},
+        {"label":"Verify","actor":"Agent","title":"Booking confirmed","value":"Ada Lovelace","result":"Receipt verified"}
+      ]
+    }
+  },
+  {
+    "id": "data-osint",
+    "group": "Research tools",
+    "title": "Data OSINT",
+    "description": "Search local AI session archives, review examples, and export a versioned evaluation dataset.",
+    "year": "2026",
+    "tags": [
+      "Data",
+      "Python",
+      "SQLite"
+    ],
+    "github": null,
+    "demo": null,
+    "visual": "data",
+    "featured": true,
+    "map": "data-osint",
+    "story": {
+      "art": "archive",
+      "tone": "ice",
+      "kind": "Dataset review",
+      "task": "Build an evaluation set",
+      "why": "A useful answer can be buried in weeks of AI conversations. Finding it again is only the first step in building a test set.",
+      "how": "Search a local archive, compare a prompt with its answer and approve the examples worth keeping.",
+      "know": "A local Python command line indexes sessions in SQLite. A version records which examples passed review before a JSONL export.",
+      "steps": [
+        {"label":"Search","actor":"Local archive","title":"Find a prompt","value":"“capital of Morocco”","result":"1 matching session"},
+        {"label":"Review","actor":"Candidate","title":"Capital of Morocco?","value":"Rabat","result":"Ready for review"},
+        {"label":"Export","actor":"Version 1","title":"Evaluation set","value":"capitals.v1.jsonl","result":"1 approved example"}
+      ]
+    }
+  },
+  {
+    "id": "kerys",
+    "title": "KeryS",
+    "group": "Apps & services",
+    "year": "2026",
+    "description": "Rehearse a support call and compare what the caller hears with the private notes a reviewer sees.",
+    "tags": [
+      "Web",
+      "Voice",
+      "Prototype"
+    ],
+    "story": {
+      "art": "voice",
+      "tone": "pearl",
+      "kind": "Voice rehearsal",
+      "task": "Support call",
+      "why": "A caller needs a clear next step. A reviewer needs to see why the agent chose it. Mixing the two can expose internal notes.",
+      "how": "Play the scripted exchange, pause on a turn, then check the reasoning behind the proposed route.",
+      "know": "The Test Lab separates caller and agent dialogue from private observer events. This preview uses a script and makes no phone calls.",
+      "steps": [
+        {"label":"Caller","actor":"Caller","title":"“We can’t sign in.”","value":"Since the update","result":"Impact unknown"},
+        {"label":"Clarify","actor":"Agent","title":"“Is everyone affected?”","value":"Two offices confirm","result":"Team-wide issue"},
+        {"label":"Route","actor":"Private observer","title":"Priority support","value":"Access issue · 2 sites","result":"Handoff proposed"}
+      ]
+    }
   },
   {
     "id": "eidos",
@@ -23,10 +94,28 @@
     "title": "EIDOS",
     "description": "Explore what agents learn in abstract worlds and test which predictions still work when labels or rules change.",
     "year": "2026",
-    "tags": ["Python", "SQLite", "Experiments"],
+    "tags": [
+      "Python",
+      "SQLite",
+      "Experiments"
+    ],
     "github": "https://github.com/VonSchugel/EIDOS",
     "demo": "projects/eidos/",
-    "map": "eidos"
+    "map": "eidos",
+    "story": {
+      "art": "orbit",
+      "tone": "aqua",
+      "kind": "World alignment",
+      "task": "Match two worlds",
+      "why": "An agent may memorize the names of states. Changing those names tests whether it learned the relationships between them.",
+      "how": "Compare a move in the original world with the same move after relabeling. Then inspect the recorded trials below.",
+      "know": "Each experiment pairs conditions across 64 seeds. Inspect one seed or compare the mean effect and its bootstrap interval.",
+      "steps": [
+        {"label":"Origin","actor":"Original world","title":"Operation 2","value":"State 0 to state 6","result":"One observed move"},
+        {"label":"Relabel","actor":"Mirror world","title":"Match the states","value":"0 maps to 4","result":"6 maps to 5"},
+        {"label":"Predict","actor":"Mirror world","title":"Operation 2","value":"State 4 to state 5","result":"Same relation"}
+      ]
+    }
   },
   {
     "id": "pappap-2",
@@ -41,10 +130,33 @@
     ],
     "github": "https://github.com/VonSchugel/pappap2.0",
     "notes": [
-      {"title": "Build a routine", "description": "Arrange instructions into a workflow, save it as a template, and run it on demand or on a schedule."},
-      {"title": "Draft on the phone", "description": "Start with your own notes. The local language model can draft the remaining steps so you can review and edit them before saving."},
-      {"title": "Return to a day", "description": "Open a date to revisit its journal and workflow answers, or export the day’s work as Markdown."}
-    ]
+      {
+        "title": "Build a routine",
+        "description": "Arrange instructions into a workflow, save it as a template, and run it on demand or on a schedule."
+      },
+      {
+        "title": "Draft on the phone",
+        "description": "Start with your own notes. The local language model can draft the remaining steps so you can review and edit them before saving."
+      },
+      {
+        "title": "Return to a day",
+        "description": "Open a date to revisit its journal and workflow answers, or export the day’s work as Markdown."
+      }
+    ],
+    "story": {
+      "art": "phone",
+      "tone": "violet",
+      "kind": "Daily journal",
+      "task": "Evening routine",
+      "why": "A recurring question is easy to set and easy to forget. Keeping the answer with its date makes it possible to return to it.",
+      "how": "Save a question as a routine, write a short answer and find it again in the journal for that day.",
+      "know": "The Android app keeps instructions editable, can draft steps on the phone and exports a day’s work as Markdown.",
+      "steps": [
+        {"label":"Schedule","actor":"Daily routine","title":"Reading journal","value":"Every day · 19:00","result":"1 question"},
+        {"label":"Write","actor":"Today","title":"What did you read?","value":"Tarski on truth","result":"Answer recorded"},
+        {"label":"Revisit","actor":"Journal","title":"Evening entry","value":"Tarski on truth","result":"Ready to export"}
+      ]
+    }
   },
   {
     "id": "marqicci-take",
@@ -52,29 +164,25 @@
     "title": "Marqicci Take",
     "description": "My Substack publication on language and public discourse, including the essay “Deceptive Discourse.”",
     "year": "2026–present",
-    "tags": ["Writing", "Substack"],
-    "demo": "https://marqicci.substack.com"
-  },
-  {
-    "id": "data-osint",
-    "group": "Research tools",
-    "title": "Data OSINT",
-    "description": "Search local AI session archives, review examples, and export a versioned evaluation dataset.",
-    "notes": [
-      {"title": "Research question", "description": "Which examples from a past AI session are useful for testing how another model responds?"},
-      {"title": "Project format", "description": "A local research tool for reviewing and organizing examples."}
-    ],
-    "year": "2026",
     "tags": [
-      "Data",
-      "Python",
-      "SQLite"
+      "Writing",
+      "Substack"
     ],
-    "github": null,
-    "demo": null,
-    "visual": "data",
-    "featured": true,
-    "map": "data-osint"
+    "demo": "https://marqicci.substack.com",
+    "story": {
+      "art": "book",
+      "tone": "apricot",
+      "kind": "Reading desk",
+      "task": "Deceptive Discourse",
+      "why": "What happens to a claim as it moves from one speaker to a crowd? The publication follows questions about language and public life.",
+      "how": "Start with an essay, isolate its central claim and ask how the wording would change for a different audience.",
+      "know": "The portfolio lists essays from the publication feed. Each title opens the original article on Substack.",
+      "steps": [
+        {"label":"Browse","actor":"Essay archive","title":"Deceptive Discourse","value":"11 January 2026","result":"Marqicci Take"},
+        {"label":"Read","actor":"Reading prompt","title":"Who is speaking?","value":"One person or a crowd","result":"Identify the voice"},
+        {"label":"Reflect","actor":"Reading prompt","title":"What changes?","value":"Compare the two claims","result":"Test your reading"}
+      ]
+    }
   },
   {
     "id": "marketplace",
@@ -82,8 +190,14 @@
     "title": "7erfa w Bricole",
     "description": "A local prototype for booking home services in Morocco. Follow a fictional job from the first request to the final quote.",
     "notes": [
-      {"title": "The idea", "description": "Explore how someone looking for help at home could describe a job and compare a service provider’s quote."},
-      {"title": "The prototype", "description": "The project uses fictional requests to illustrate the booking experience."}
+      {
+        "title": "The idea",
+        "description": "Explore how someone looking for help at home could describe a job and compare a service provider’s quote."
+      },
+      {
+        "title": "The prototype",
+        "description": "The project uses fictional requests to illustrate the booking experience."
+      }
     ],
     "year": "2026",
     "tags": [
@@ -95,12 +209,39 @@
     "demo": null,
     "visual": "pilot",
     "featured": true,
-    "map": "marketplace"
+    "map": "marketplace",
+    "story": {
+      "art": "shop",
+      "tone": "apricot",
+      "kind": "Service booking",
+      "task": "A repair in Morocco",
+      "why": "A short repair request can leave both parties guessing about the job, the time and the price.",
+      "how": "Describe a fault, check what the provider includes and compare the quote with the original request.",
+      "know": "This local Fastify and PGlite prototype uses fictional jobs. The preview cannot book a visit or collect payment.",
+      "steps": [
+        {"label":"Request","actor":"Customer","title":"Leaking kitchen tap","value":"Mohammedia","result":"Visit requested"},
+        {"label":"Inspect","actor":"Provider","title":"Replace the seal","value":"Labour and parts","result":"Estimate prepared"},
+        {"label":"Quote","actor":"Customer review","title":"180 MAD total","value":"150 labour + 30 parts","result":"Awaiting approval"}
+      ]
+    }
   },
   {
     "id": "personal-web",
     "group": "Publishing",
-    "mapLinks": [{"to":"thesus","label":"Hosted demo"},{"to":"eidos","label":"Experiment results"},{"to":"marqicci-take","label":"Essay feed"}],
+    "mapLinks": [
+      {
+        "to": "thesus",
+        "label": "Hosted demo"
+      },
+      {
+        "to": "eidos",
+        "label": "Experiment results"
+      },
+      {
+        "to": "marqicci-take",
+        "label": "Essay feed"
+      }
+    ],
     "title": "Marqicci portfolio",
     "description": "A static home for my projects, essays, and CV, with an interactive map of how the projects connect.",
     "year": "2024–present",
@@ -112,26 +253,124 @@
     "demo": null,
     "visual": "tea",
     "featured": true,
-    "map": "portfolio"
+    "map": "portfolio",
+    "story": {
+      "art": "map",
+      "tone": "lime",
+      "kind": "Project map",
+      "task": "Find a related project",
+      "why": "A list tells you what I built. A map also shows where you can try an application or read the work behind it.",
+      "how": "Select a project on the map and follow a connection to its demo, experiment results or publication.",
+      "know": "A static builder reads the catalog once and generates the project directory, previews and individual pages. The links work without JavaScript.",
+      "steps": [
+        {"label":"Browse","actor":"Portfolio","title":"Research tools","value":"Choose a project","result":"THESUS selected"},
+        {"label":"Follow","actor":"Project map","title":"Browser workspace","value":"Hosted demo","result":"Open THESUS"},
+        {"label":"Try","actor":"THESUS","title":"Shared browser","value":"Workshop booking","result":"Take control"}
+      ]
+    }
   },
   {
-    "id": "swarm-studio", "title": "Swarm Studio", "group": "Research tools",
-    "description": "Run parallel checks on a repair case, review the evidence, and decide what the next shift receives.", "year": "2025–present",
-    "tags": ["Python", "Local AI", "Workflows"], "map": "swarm-studio", "demo": "projects/swarm-studio/"
+    "id": "swarm-studio",
+    "title": "Swarm Studio",
+    "group": "Research tools",
+    "description": "Run parallel checks on a repair case, review the evidence, and decide what the next shift receives.",
+    "year": "2025–present",
+    "tags": [
+      "Python",
+      "Local AI",
+      "Workflows"
+    ],
+    "map": "swarm-studio",
+    "demo": "projects/swarm-studio/",
+    "story": {
+      "art": "swarm",
+      "tone": "violet",
+      "kind": "Repair handoff",
+      "task": "Review a repair case",
+      "why": "A failed power supply needs a diagnosis, proof of purchase and an owner. The next shift needs to know which facts are still missing.",
+      "how": "Run three checks in parallel, request a specific revision and approve only the draft you want to pass on.",
+      "know": "The rehearsal uses scripted workers. Its approval step belongs to the current draft, so a revision has to pass review again.",
+      "steps": [
+        {"label":"Inspect","actor":"Repair case","title":"Power supply failed","value":"After two days","result":"3 checks assigned"},
+        {"label":"Review","actor":"Worker findings","title":"Receipt missing","value":"Coverage unknown","result":"Revision requested"},
+        {"label":"Handoff","actor":"Approved draft","title":"Samir to follow up","value":"Request dated receipt","result":"Case stays open"}
+      ]
+    }
   },
   {
-    "id": "astig", "title": "ASTIG", "group": "Research tools",
-    "description": "A research prototype for comparing a claim with the evidence supplied for it.", "year": "2026",
-    "tags": ["Research", "Evidence"], "map": "astig"
+    "id": "astig",
+    "title": "ASTIG",
+    "group": "Research tools",
+    "description": "A research prototype for comparing a claim with the evidence supplied for it.",
+    "year": "2026",
+    "tags": [
+      "Research",
+      "Evidence"
+    ],
+    "map": "astig",
+    "story": {
+      "art": "evidence",
+      "tone": "ice",
+      "kind": "Evidence review",
+      "task": "Check a claim",
+      "why": "A claim can sound plausible while saying more than the supplied document supports.",
+      "how": "Compare the wording with the source. Identify which part is supported and mark the part that still needs evidence.",
+      "know": "The research prototype works with supplied material. This example distinguishes a proposed change from proof that it took effect.",
+      "steps": [
+        {"label":"Claim","actor":"Claim","title":"Hours extended","value":"Open until 20:00","result":"Check the notice"},
+        {"label":"Source","actor":"Notice","title":"“Proposed hours”","value":"Pending a vote","result":"No start date"},
+        {"label":"Verdict","actor":"Review","title":"Still unconfirmed","value":"Only a proposal","result":"Seek a decision"}
+      ]
+    }
   },
   {
-    "id": "support-studio", "title": "Support Studio", "group": "Apps & services",
-    "description": "A customer-support prototype for a person reviewing a case.", "tags": ["Web", "Prototype"],
-    "map": "support-studio"
+    "id": "support-studio",
+    "title": "Support Studio",
+    "group": "Apps & services",
+    "description": "A customer-support prototype for a person reviewing a case.",
+    "tags": [
+      "Web",
+      "Prototype"
+    ],
+    "map": "support-studio",
+    "story": {
+      "art": "support",
+      "tone": "aqua",
+      "kind": "Case review",
+      "task": "Review a support reply",
+      "why": "A quick answer can promise a refund before anyone has checked the order. A reviewer needs the question and its evidence together.",
+      "how": "Read the case, check the available record and prepare a reply that states what is still missing.",
+      "know": "A person reviews the draft in this prototype. The example uses fictional details and sends no messages.",
+      "steps": [
+        {"label":"Intake","actor":"Customer","title":"“Charged twice”","value":"Order A17","result":"Check the record"},
+        {"label":"Check","actor":"Order review","title":"One settled charge","value":"One pending hold","result":"No refund issued"},
+        {"label":"Reply","actor":"Draft","title":"Explain the hold","value":"Ask for a follow-up","result":"Awaiting review"}
+      ]
+    }
   },
   {
-    "id": "phone-gateway", "title": "DIY Phone Gateway", "group": "Apps & services",
-    "description": "A hardware feasibility project exploring how to connect a telephone to a local computer.", "tags": ["Hardware", "Telephony"],
-    "map": "phone-gateway"
+    "id": "phone-gateway",
+    "title": "DIY Phone Gateway",
+    "group": "Apps & services",
+    "description": "A hardware feasibility project exploring how to connect a telephone to a local computer.",
+    "tags": [
+      "Hardware",
+      "Telephony"
+    ],
+    "map": "phone-gateway",
+    "story": {
+      "art": "gateway",
+      "tone": "ice",
+      "kind": "Feasibility study",
+      "task": "Check a phone interface",
+      "why": "A telephone and a computer use different interfaces. A connector that fits tells us little about whether they can work together.",
+      "how": "Identify the handset, compare the interface requirements and record the checks that remain before a bench test.",
+      "know": "This is a hardware feasibility study. The example records an unresolved compatibility question and makes no hardware connection.",
+      "steps": [
+        {"label":"Identify","actor":"Equipment","title":"Analog telephone","value":"Local computer","result":"Interface unknown"},
+        {"label":"Compare","actor":"Documentation","title":"Audio interface","value":"Isolation unspecified","result":"Evidence missing"},
+        {"label":"Record","actor":"Bench notes","title":"Test deferred","value":"Check adapter specs","result":"Compatibility open"}
+      ]
+    }
   }
 ]
